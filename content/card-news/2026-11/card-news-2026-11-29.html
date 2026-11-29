@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파티원 카드뉴스 — 혼자 가도 괜찮아, 첫 파티 가이드 | 2026-11-29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet:   #7B5EA7;
+    --lavender: #A78BCA;
+    --pink:     #F472B6;
+    --rose:     #FB7185;
+    --peach:    #FDBA74;
+    --mint:     #34D399;
+    --sky:      #38BDF8;
+    --dark:     #0F0A1E;
+    --navy:     #160D2E;
+    --white:    #FFFFFF;
+    --offwhite: rgba(255,255,255,0.90);
+    --muted:    rgba(255,255,255,0.60);
+    --soft:     rgba(255,255,255,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0a0a14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ── CARD 1: 커버 ── */
+  .card-1 {
+    background: linear-gradient(135deg, #160D2E 0%, #2D1B55 40%, #4A2070 70%, #7B3FA0 100%);
+  }
+  .card-1 .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .card-1 .c1 { width:600px; height:600px; background:radial-gradient(circle, rgba(244,114,182,0.25) 0%, transparent 70%); top:-100px; right:-100px; }
+  .card-1 .c2 { width:500px; height:500px; background:radial-gradient(circle, rgba(123,94,167,0.30) 0%, transparent 70%); bottom:-80px; left:-80px; }
+  .card-1 .c3 { width:300px; height:300px; background:radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%); top:200px; left:100px; }
+  .card-1 .content { position:relative; z-index:2; padding:60px; }
+  .card-1 .badge {
+    display:inline-block;
+    background:rgba(244,114,182,0.20);
+    border:1.5px solid rgba(244,114,182,0.60);
+    color:#F9A8D4;
+    font-size:22px; font-weight:500;
+    padding:10px 28px; border-radius:40px;
+    margin-bottom:48px;
+    letter-spacing:0.05em;
+  }
+  .card-1 .main-emoji { font-size:120px; margin-bottom:40px; display:block; }
+  .card-1 h1 {
+    font-size:84px; font-weight:900; line-height:1.15;
+    color:#FFFFFF; margin-bottom:32px;
+  }
+  .card-1 h1 span { color:#F472B6; }
+  .card-1 .sub {
+    font-size:30px; font-weight:400; color:rgba(255,255,255,0.75);
+    line-height:1.6; margin-bottom:60px;
+  }
+  .card-1 .tag-row {
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  }
+  .card-1 .tag {
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.25);
+    color:rgba(255,255,255,0.80);
+    font-size:22px; padding:10px 24px; border-radius:30px;
+  }
+
+  /* ── CARD 2: "혼자 가도 돼?" ── */
+  .card-2 {
+    background: linear-gradient(160deg, #0F0A1E 0%, #1A1035 50%, #2A1550 100%);
+  }
+  .card-2 .accent-bar {
+    position:absolute; top:0; left:0; right:0; height:8px;
+    background:linear-gradient(90deg, #7B5EA7, #F472B6, #FDBA74);
+  }
+  .card-2 .content { position:relative; z-index:2; padding:80px 90px; width:100%; }
+  .card-2 .num {
+    font-size:22px; font-weight:700; color:#A78BCA;
+    letter-spacing:0.15em; margin-bottom:50px;
+  }
+  .card-2 h2 {
+    font-size:72px; font-weight:900; color:#FFFFFF;
+    line-height:1.2; margin-bottom:20px;
+  }
+  .card-2 h2 em { color:#F472B6; font-style:normal; }
+  .card-2 .answer-box {
+    background:linear-gradient(135deg, rgba(123,94,167,0.25), rgba(244,114,182,0.15));
+    border:1.5px solid rgba(167,139,202,0.40);
+    border-radius:24px; padding:48px 56px; margin:50px 0;
+  }
+  .card-2 .answer-big {
+    font-size:60px; font-weight:900; color:#F472B6; margin-bottom:16px;
+  }
+  .card-2 .answer-desc {
+    font-size:28px; font-weight:400; color:rgba(255,255,255,0.80); line-height:1.7;
+  }
+  .card-2 .stat-row {
+    display:flex; gap:24px; justify-content:center;
+  }
+  .card-2 .stat {
+    flex:1; background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px; padding:36px 20px; text-align:center;
+  }
+  .card-2 .stat-num { font-size:52px; font-weight:900; color:#A78BCA; }
+  .card-2 .stat-label { font-size:22px; color:rgba(255,255,255,0.65); margin-top:8px; }
+
+  /* ── CARD 3: 첫 참가 걱정 해결 ── */
+  .card-3 {
+    background: linear-gradient(145deg, #0D0A20 0%, #1E1240 60%, #2D1A5A 100%);
+  }
+  .card-3 .content { position:relative; z-index:2; padding:70px 80px; width:100%; }
+  .card-3 h2 {
+    font-size:62px; font-weight:900; color:#FFFFFF; margin-bottom:14px;
+  }
+  .card-3 h2 span { color:#FDBA74; }
+  .card-3 .sub-txt { font-size:26px; color:rgba(255,255,255,0.60); margin-bottom:60px; }
+  .card-3 .worry-list { display:flex; flex-direction:column; gap:24px; }
+  .card-3 .worry-item {
+    display:flex; align-items:flex-start; gap:28px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px; padding:34px 40px;
+    text-align:left;
+  }
+  .card-3 .worry-icon { font-size:44px; flex-shrink:0; margin-top:4px; }
+  .card-3 .worry-q { font-size:26px; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:8px; }
+  .card-3 .worry-a { font-size:28px; font-weight:700; color:#FFFFFF; line-height:1.5; }
+  .card-3 .worry-a em { color:#F472B6; font-style:normal; }
+
+  /* ── CARD 4: 첫 파티 준비 체크리스트 ── */
+  .card-4 {
+    background: linear-gradient(135deg, #0A1020 0%, #0F1E3A 50%, #162850 100%);
+  }
+  .card-4 .content { position:relative; z-index:2; padding:70px 90px; width:100%; }
+  .card-4 .header-label {
+    display:inline-flex; align-items:center; gap:12px;
+    background:rgba(56,189,248,0.15); border:1.5px solid rgba(56,189,248,0.40);
+    color:#38BDF8; font-size:22px; font-weight:700;
+    padding:12px 28px; border-radius:40px; margin-bottom:40px;
+  }
+  .card-4 h2 { font-size:64px; font-weight:900; color:#FFFFFF; margin-bottom:12px; }
+  .card-4 h2 span { color:#38BDF8; }
+  .card-4 .sub-txt { font-size:26px; color:rgba(255,255,255,0.60); margin-bottom:52px; }
+  .card-4 .checklist { display:flex; flex-direction:column; gap:20px; }
+  .card-4 .check-item {
+    display:flex; align-items:center; gap:28px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(56,189,248,0.20);
+    border-radius:18px; padding:28px 36px;
+    text-align:left;
+  }
+  .card-4 .check-box {
+    width:44px; height:44px; border-radius:12px;
+    background:linear-gradient(135deg, #38BDF8, #0EA5E9);
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; flex-shrink:0;
+  }
+  .card-4 .check-text { font-size:28px; font-weight:500; color:#FFFFFF; }
+  .card-4 .check-hint { font-size:22px; color:rgba(255,255,255,0.55); margin-top:4px; }
+
+  /* ── CARD 5: 파티 당일 흐름 ── */
+  .card-5 {
+    background: linear-gradient(150deg, #100A25 0%, #1D1040 55%, #2A1858 100%);
+  }
+  .card-5 .content { position:relative; z-index:2; padding:60px 90px; width:100%; }
+  .card-5 h2 { font-size:60px; font-weight:900; color:#FFFFFF; margin-bottom:12px; }
+  .card-5 h2 span { color:#A78BCA; }
+  .card-5 .sub-txt { font-size:26px; color:rgba(255,255,255,0.60); margin-bottom:52px; }
+  .card-5 .timeline { display:flex; flex-direction:column; gap:0; }
+  .card-5 .tl-item {
+    display:flex; align-items:flex-start; gap:32px;
+    padding:28px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .card-5 .tl-item:last-child { border-bottom:none; }
+  .card-5 .tl-left { display:flex; flex-direction:column; align-items:center; width:56px; flex-shrink:0; }
+  .card-5 .tl-dot {
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(135deg, #7B5EA7, #F472B6);
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:900; color:#fff;
+  }
+  .card-5 .tl-line { width:2px; flex:1; min-height:20px; background:rgba(167,139,202,0.30); margin-top:4px; }
+  .card-5 .tl-right { flex:1; }
+  .card-5 .tl-time { font-size:20px; font-weight:500; color:#A78BCA; margin-bottom:6px; letter-spacing:0.05em; }
+  .card-5 .tl-title { font-size:28px; font-weight:700; color:#FFFFFF; margin-bottom:6px; }
+  .card-5 .tl-desc { font-size:22px; color:rgba(255,255,255,0.65); line-height:1.5; }
+
+  /* ── CARD 6: CTA ── */
+  .card-6 {
+    background: linear-gradient(145deg, #160D2E 0%, #2A1555 50%, #3D1870 100%);
+  }
+  .card-6 .orb {
+    position:absolute; border-radius:50%; pointer-events:none;
+  }
+  .card-6 .o1 { width:700px; height:700px; background:radial-gradient(circle, rgba(244,114,182,0.20) 0%, transparent 65%); top:-150px; right:-150px; }
+  .card-6 .o2 { width:500px; height:500px; background:radial-gradient(circle, rgba(123,94,167,0.25) 0%, transparent 65%); bottom:-100px; left:-100px; }
+  .card-6 .content { position:relative; z-index:2; padding:80px 80px; }
+  .card-6 .spark { font-size:100px; margin-bottom:32px; display:block; }
+  .card-6 h2 {
+    font-size:72px; font-weight:900; color:#FFFFFF; line-height:1.2; margin-bottom:24px;
+  }
+  .card-6 h2 span { color:#F472B6; }
+  .card-6 .sub {
+    font-size:30px; color:rgba(255,255,255,0.75); line-height:1.6; margin-bottom:60px;
+  }
+  .card-6 .pill-row { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:60px; }
+  .card-6 .pill {
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.25);
+    color:#FFFFFF; font-size:24px; font-weight:500;
+    padding:14px 32px; border-radius:40px;
+  }
+  .card-6 .pill.highlight {
+    background:linear-gradient(135deg, #7B5EA7, #F472B6);
+    border:none; font-weight:700;
+  }
+  .card-6 .cta-btn {
+    display:inline-block;
+    background:linear-gradient(135deg, #F472B6 0%, #A855F7 100%);
+    color:#FFFFFF; font-size:40px; font-weight:900;
+    padding:30px 80px; border-radius:60px;
+    letter-spacing:0.05em; margin-bottom:40px;
+    box-shadow:0 20px 60px rgba(244,114,182,0.40);
+  }
+  .card-6 .url {
+    font-size:28px; color:rgba(255,255,255,0.60); letter-spacing:0.08em;
+  }
+  .card-6 .url strong { color:#FFFFFF; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- ── CARD 1: 커버 ── -->
+<div class="card card-1">
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="bg-circle c3"></div>
+  <div class="content">
+    <div class="badge">🌙 일요일 특집</div>
+    <span class="main-emoji">🦋</span>
+    <h1>혼자 가도<br><span>괜찮아요</span></h1>
+    <p class="sub">파티원 첫 참가가 걱정되는 분들을 위한<br>완벽 가이드 🎉</p>
+    <div class="tag-row">
+      <span class="tag"># 첫참가환영</span>
+      <span class="tag"># 혼자여도OK</span>
+      <span class="tag"># 여성무료</span>
+      <span class="tag"># party.it.kr</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD 2: "혼자 가도 돼?" ── -->
+<div class="card card-2">
+  <div class="accent-bar"></div>
+  <div class="content">
+    <p class="num">GUIDE · 01</p>
+    <h2>"친구 없이<br>혼자 가도 <em>돼요</em>?"</h2>
+    <div class="answer-box">
+      <div class="answer-big">당연하죠! 🙌</div>
+      <div class="answer-desc">
+        파티원 참가자의 <strong>72%</strong>가 혼자 옵니다<br>
+        도착하면 금방 새 친구가 생기거든요
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">72%</div>
+        <div class="stat-label">혼자 참가</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">첫참가 만족도</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60곳+</div>
+        <div class="stat-label">검증된 호스트</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD 3: 걱정 해결 ── -->
+<div class="card card-3">
+  <div class="content">
+    <h2>이런 걱정<br><span>다 해봤죠?</span></h2>
+    <p class="sub-txt">흔한 걱정 TOP3, 솔직하게 답해드릴게요</p>
+    <div class="worry-list">
+      <div class="worry-item">
+        <div class="worry-icon">😰</div>
+        <div>
+          <div class="worry-q">"어색하면 어떡하지..."</div>
+          <div class="worry-a">호스트가 아이스브레이킹을 도와줘요 — <em>5분이면 녹아요!</em></div>
+        </div>
+      </div>
+      <div class="worry-item">
+        <div class="worry-icon">😟</div>
+        <div>
+          <div class="worry-q">"나만 모를 사람 아니야?"</div>
+          <div class="worry-a">대부분 처음 만나는 사람들 — <em>다들 첫 만남이에요</em></div>
+        </div>
+      </div>
+      <div class="worry-item">
+        <div class="worry-icon">🤔</div>
+        <div>
+          <div class="worry-q">"뭐 입고 가야 해?"</div>
+          <div class="worry-a">편하게 오세요 — <em>드레스코드 없어요</em> 🙆‍♀️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD 4: 준비 체크리스트 ── -->
+<div class="card card-4">
+  <div class="content">
+    <div class="header-label">✅ 첫 파티 준비 체크리스트</div>
+    <h2>이것만 하면<br><span>완벽 준비!</span></h2>
+    <p class="sub-txt">파티 당일까지 이렇게 준비하세요</p>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box">📱</div>
+        <div>
+          <div class="check-text">party.it.kr 에서 파티 신청</div>
+          <div class="check-hint">여성은 참가비 0원 — 무료로 신청하세요</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box">📍</div>
+        <div>
+          <div class="check-text">장소 & 지하철역 확인</div>
+          <div class="check-hint">신청 완료 후 카카오톡으로 상세 주소 전송</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box">⏰</div>
+        <div>
+          <div class="check-text">5~10분 일찍 도착</div>
+          <div class="check-hint">먼저 온 분들과 대화 시작이 훨씬 편해요</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box">😊</div>
+        <div>
+          <div class="check-text">열린 마음 한 스푼 챙기기</div>
+          <div class="check-hint">나머지는 파티원이 다 준비해뒀어요!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD 5: 파티 당일 흐름 ── -->
+<div class="card card-5">
+  <div class="content">
+    <h2>파티 당일<br><span>이렇게 흘러가요</span></h2>
+    <p class="sub-txt">처음이라도 걱정 없는 파티 타임라인</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">1</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">파티 시작 전</div>
+          <div class="tl-title">도착 & 자리 안내</div>
+          <div class="tl-desc">호스트가 반갑게 맞이해줘요. 음료 한 잔 받고 편히 앉으세요 ☕</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">2</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">파티 오픈</div>
+          <div class="tl-title">아이스브레이킹 게임</div>
+          <div class="tl-desc">가벼운 게임으로 분위기 UP! 이름 외우는 것도 게임이에요 😄</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">3</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">파티 중반</div>
+          <div class="tl-title">자유 대화 & 미션</div>
+          <div class="tl-desc">흥미 있는 사람과 대화, 미션으로 더 가까워지는 시간 🎯</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">4</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">파티 엔딩</div>
+          <div class="tl-title">카카오톡 교환 & 2차</div>
+          <div class="tl-desc">마음 맞는 분들과 연락처 교환, 원하면 2차도 고고! 🌙</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD 6: CTA ── -->
+<div class="card card-6">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="content">
+    <span class="spark">🎉</span>
+    <h2>첫 파티,<br>지금 바로<br><span>시작해볼까요?</span></h2>
+    <p class="sub">혼자 가도 괜찮아요 — 파티원이 함께해요<br>전국 60곳+ 검증된 호스트, 여성 참가비 0원</p>
+    <div class="pill-row">
+      <span class="pill highlight">여성 참가비 0원 🎁</span>
+      <span class="pill">전국 60곳+</span>
+      <span class="pill">첫 참가 환영</span>
+    </div>
+    <div class="cta-btn">지금 파티 신청하기 →</div>
+    <div class="url"><strong>party.it.kr</strong> 에서 무료 신청</div>
+  </div>
+</div>
+
+</body>
+</html>
