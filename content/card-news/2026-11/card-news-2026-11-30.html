@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파티원 카드뉴스 — 파티원 소개 & 무료 참가 강조 | 2026-11-30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0a0a10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* ─── CARD 1: 메인 타이틀 ─── */
+    .card1 {
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 40%, #2d1b4e 70%, #1a0a2e 100%);
+    }
+    .card1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 700px 500px at 80% 20%, rgba(138,43,226,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 500px 400px at 10% 80%, rgba(255,105,180,0.2) 0%, transparent 60%);
+    }
+    .card1 .noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .card1 .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px;
+      gap: 28px;
+    }
+    .card1 .label {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+    }
+    .card1 .main-title {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.0;
+      background: linear-gradient(135deg, #fff 0%, #e8b4ff 40%, #ff9de2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card1 .sub-title {
+      font-size: 32px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+    .card1 .sub-title strong {
+      font-weight: 700;
+      color: #ff9de2;
+    }
+    .card1 .badge-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .card1 .badge {
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card1 .badge.pink {
+      background: rgba(255,105,180,0.2);
+      border: 1.5px solid rgba(255,105,180,0.6);
+      color: #ff9de2;
+    }
+    .card1 .badge.purple {
+      background: rgba(138,43,226,0.2);
+      border: 1.5px solid rgba(138,43,226,0.6);
+      color: #d4a0ff;
+    }
+    .card1 .domain {
+      position: absolute;
+      bottom: 48px;
+      right: 56px;
+      font-size: 20px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+    .card1 .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .card1 .deco-circle.c1 { width: 400px; height: 400px; top: -120px; left: -120px; }
+    .card1 .deco-circle.c2 { width: 600px; height: 600px; bottom: -200px; right: -200px; }
+
+    /* ─── CARD 2: 파티원이란? ─── */
+    .card2 {
+      background: #fff;
+    }
+    .card2 .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #8b2be2, #ff69b4, #ff9de2);
+    }
+    .card2 .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 88px;
+    }
+    .card2 .question-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: #8b2be2;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .card2 .heading {
+      font-size: 68px;
+      font-weight: 900;
+      color: #111;
+      line-height: 1.1;
+      margin-bottom: 48px;
+    }
+    .card2 .heading span { color: #8b2be2; }
+    .card2 .desc {
+      font-size: 26px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1.8;
+      flex: 1;
+    }
+    .card2 .desc strong { color: #8b2be2; font-weight: 700; }
+    .card2 .highlight-box {
+      background: linear-gradient(135deg, #f8f0ff, #fff0f8);
+      border-radius: 20px;
+      padding: 36px 44px;
+      margin-top: 40px;
+      border-left: 5px solid #8b2be2;
+    }
+    .card2 .highlight-box p {
+      font-size: 24px;
+      font-weight: 500;
+      color: #222;
+      line-height: 1.7;
+    }
+    .card2 .highlight-box p strong { color: #c0007a; }
+    .card2 .domain {
+      position: absolute;
+      bottom: 44px;
+      right: 56px;
+      font-size: 18px;
+      color: #bbb;
+    }
+
+    /* ─── CARD 3: 여성 참가비 0원 ─── */
+    .card3 {
+      background: linear-gradient(160deg, #0d0d1a 0%, #1e0533 50%, #0d0d1a 100%);
+    }
+    .card3::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 900px 600px at 50% 60%, rgba(255,0,128,0.15) 0%, transparent 65%);
+    }
+    .card3 .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px;
+      gap: 24px;
+    }
+    .card3 .eyebrow {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+    }
+    .card3 .big-zero {
+      font-size: 240px;
+      font-weight: 900;
+      line-height: 0.9;
+      background: linear-gradient(135deg, #ff69b4 0%, #ff9de2 50%, #ffb6e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 60px rgba(255,105,180,0.5));
+    }
+    .card3 .won-label {
+      font-size: 60px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+    .card3 .sub {
+      font-size: 28px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+    .card3 .sub strong { color: #ff9de2; font-weight: 700; }
+    .card3 .note {
+      font-size: 18px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 8px;
+    }
+    .card3 .domain {
+      position: absolute;
+      bottom: 48px;
+      right: 56px;
+      font-size: 20px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── CARD 4: 어떻게 작동하나? 3단계 ─── */
+    .card4 {
+      background: #f7f4fc;
+    }
+    .card4 .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #8b2be2, #ff69b4);
+    }
+    .card4 .content {
+      position: absolute;
+      inset: 0;
+      padding: 80px 88px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card4 .heading {
+      font-size: 60px;
+      font-weight: 900;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .card4 .heading span { color: #8b2be2; }
+    .card4 .sub-desc {
+      font-size: 22px;
+      color: #666;
+      margin-bottom: 64px;
+    }
+    .card4 .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      flex: 1;
+    }
+    .card4 .step {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .card4 .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b2be2, #ff69b4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .card4 .step-text h3 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .card4 .step-text p {
+      font-size: 22px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .card4 .step-text p strong { color: #8b2be2; }
+    .card4 .connector {
+      width: 3px;
+      height: 24px;
+      background: linear-gradient(to bottom, #8b2be2, #ff69b4);
+      margin-left: 38px;
+      border-radius: 2px;
+    }
+    .card4 .domain {
+      position: absolute;
+      bottom: 44px;
+      right: 56px;
+      font-size: 18px;
+      color: #bbb;
+    }
+
+    /* ─── CARD 5: 9가지 파티 카테고리 ─── */
+    .card5 {
+      background: linear-gradient(145deg, #0d0d1a, #1a0a2e);
+    }
+    .card5 .content {
+      position: absolute;
+      inset: 0;
+      padding: 72px 80px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card5 .heading {
+      font-size: 54px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .card5 .heading span {
+      background: linear-gradient(90deg, #d4a0ff, #ff9de2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card5 .sub-desc {
+      font-size: 22px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 52px;
+    }
+    .card5 .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+    }
+    .card5 .cat-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    .card5 .cat-item .icon { font-size: 36px; }
+    .card5 .cat-item .name {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card5 .domain {
+      position: absolute;
+      bottom: 44px;
+      right: 56px;
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── CARD 6: CTA ─── */
+    .card6 {
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 40%, #3d1b6e 70%, #1a0a2e 100%);
+    }
+    .card6::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 800px 600px at 50% 40%, rgba(138,43,226,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 400px 300px at 80% 80%, rgba(255,105,180,0.2) 0%, transparent 60%);
+    }
+    .card6 .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px;
+      gap: 28px;
+    }
+    .card6 .eyebrow {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+    }
+    .card6 .cta-title {
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+    }
+    .card6 .cta-title span {
+      background: linear-gradient(135deg, #d4a0ff, #ff9de2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card6 .cta-sub {
+      font-size: 26px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .card6 .cta-sub strong { color: #ff9de2; font-weight: 700; }
+    .card6 .cta-btn {
+      margin-top: 20px;
+      padding: 28px 72px;
+      background: linear-gradient(135deg, #8b2be2, #ff69b4);
+      border-radius: 100px;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      box-shadow: 0 20px 60px rgba(138,43,226,0.5);
+    }
+    .card6 .cta-domain {
+      font-size: 24px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+    }
+    .card6 .stats-row {
+      display: flex;
+      gap: 48px;
+      margin-top: 12px;
+    }
+    .card6 .stat {
+      text-align: center;
+    }
+    .card6 .stat .num {
+      font-size: 40px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4a0ff, #ff9de2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card6 .stat .label {
+      font-size: 18px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+    }
+    .card6 .deco-line {
+      position: absolute;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08), transparent);
+    }
+    .card6 .deco-line.l1 { left: 180px; }
+    .card6 .deco-line.l2 { right: 180px; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 1 — 메인 타이틀: 파티원이란?
+  ══════════════════════════════════════════════ -->
+  <div class="card card1">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="noise"></div>
+    <div class="content">
+      <div class="label">NEW CONCEPT PLATFORM</div>
+      <div class="main-title">파티원</div>
+      <div class="sub-title">
+        주점 · 식당 · 공간에서 열리는<br>
+        <strong>특별한 소셜 파티 플랫폼</strong>
+      </div>
+      <div class="badge-row">
+        <div class="badge pink">여성 참가비 0원</div>
+        <div class="badge purple">전국 60곳+ 호스트</div>
+      </div>
+    </div>
+    <div class="domain">party.it.kr</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 2 — 파티원이란 무엇인가?
+  ══════════════════════════════════════════════ -->
+  <div class="card card2">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="question-label">ABOUT US</div>
+      <div class="heading">파티원이<br><span>뭐예요?</span></div>
+      <div class="desc">
+        파티원은 <strong>파티 호스트</strong>(주점·식당·공간)와<br>
+        <strong>파티 참가자</strong>를 연결하는 소셜 매칭 플랫폼이에요.<br><br>
+        혼자서도, 처음 보는 사람들과도<br>
+        자연스럽게 어울릴 수 있는<br>
+        다양한 테마의 파티를 즐길 수 있어요.
+      </div>
+      <div class="highlight-box">
+        <p>
+          "어색하면 어떡하지?" 걱정 NO!<br>
+          파티 호스트가 <strong>전체 진행을 담당</strong>해요 🎉<br>
+          당신은 그냥 즐기러 오면 됩니다.
+        </p>
+      </div>
+    </div>
+    <div class="domain">party.it.kr</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 3 — 여성 참가비 0원
+  ══════════════════════════════════════════════ -->
+  <div class="card card3">
+    <div class="content">
+      <div class="eyebrow">WOMEN'S ENTRY FEE</div>
+      <div class="big-zero">₩0</div>
+      <div class="won-label">여성 참가비 무료</div>
+      <div class="sub">
+        네, 맞아요. <strong>진짜로 0원이에요.</strong><br>
+        숨겨진 비용 없이, 완전 무료입니다.
+      </div>
+      <div class="note">* 음료/주문 비용은 본인 부담 / 호스트 정책에 따라 상이</div>
+    </div>
+    <div class="domain">party.it.kr</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 4 — 3단계로 쉬운 참가
+  ══════════════════════════════════════════════ -->
+  <div class="card card4">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="heading">딱 <span>3단계</span>면 충분해요</div>
+      <div class="sub-desc">파티원 참가 방법, 이보다 쉬울 수 없어요</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h3>파티 고르기</h3>
+            <p>날짜 · 지역 · 테마로 원하는 파티 선택<br><strong>전국 60곳+ 검증된 호스트</strong></p>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h3>신청하기</h3>
+            <p>간단한 정보 입력으로 즉시 신청<br><strong>여성 참가비 0원</strong> — 무료 신청 완료!</p>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h3>파티 즐기기</h3>
+            <p>장소에 도착해서 새로운 사람들과<br><strong>특별한 만남</strong>을 즐기세요 🎊</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="domain">party.it.kr</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 5 — 9가지 파티 카테고리
+  ══════════════════════════════════════════════ -->
+  <div class="card card5">
+    <div class="content">
+      <div class="heading">총 <span>9가지 파티</span> 카테고리</div>
+      <div class="sub-desc">내 취향에 맞는 파티를 골라보세요</div>
+      <div class="grid">
+        <div class="cat-item">
+          <div class="icon">✨</div>
+          <div class="name">비주얼파티</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🎭</div>
+          <div class="name">컨셉파티</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🍺</div>
+          <div class="name">혼술바</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🍽️</div>
+          <div class="name">포틀럭</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">⚡</div>
+          <div class="name">도파민파티</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">💕</div>
+          <div class="name">소개팅</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🌙</div>
+          <div class="name">내향인파티</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🍷</div>
+          <div class="name">와인파티</div>
+        </div>
+        <div class="cat-item">
+          <div class="icon">🍻</div>
+          <div class="name">소맥파티</div>
+        </div>
+      </div>
+    </div>
+    <div class="domain">party.it.kr</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CARD 6 — CTA
+  ══════════════════════════════════════════════ -->
+  <div class="card card6">
+    <div class="deco-line l1"></div>
+    <div class="deco-line l2"></div>
+    <div class="content">
+      <div class="eyebrow">지금 바로 시작하세요</div>
+      <div class="cta-title">특별한 만남,<br><span>오늘 시작해요</span></div>
+      <div class="cta-sub">
+        <strong>여성 참가비 0원</strong>으로<br>
+        전국 어디서든 새로운 인연을 만나세요
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="num">60곳+</div>
+          <div class="label">검증된 호스트</div>
+        </div>
+        <div class="stat">
+          <div class="num">9가지</div>
+          <div class="label">파티 카테고리</div>
+        </div>
+        <div class="stat">
+          <div class="num">₩0</div>
+          <div class="label">여성 참가비</div>
+        </div>
+      </div>
+      <div class="cta-btn">지금 파티 보러 가기</div>
+      <div class="cta-domain">party.it.kr</div>
+    </div>
+  </div>
+
+</body>
+</html>
