@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파티원 카드뉴스 — 소맥파티 | 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #07040f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-label {
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0.5;
+    color: #fff;
+  }
+
+  .slide-no {
+    position: absolute;
+    top: 44px;
+    right: 48px;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 1 — 타이틀
+  ══════════════════════════════════════ */
+  .card-1 {
+    background: linear-gradient(150deg, #0a0318 0%, #1c0636 25%, #2e0a1a 55%, #0f1830 100%);
+  }
+
+  .card-1 .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .card-1 .orb-1 {
+    width: 580px; height: 580px;
+    background: radial-gradient(circle, #ff6b35 0%, transparent 70%);
+    top: -180px; left: -130px;
+    opacity: 0.45;
+  }
+  .card-1 .orb-2 {
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+    bottom: -120px; right: -100px;
+    opacity: 0.35;
+  }
+  .card-1 .orb-3 {
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, #ff2d78 0%, transparent 70%);
+    top: 42%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+  }
+
+  .card-1 .category-pill {
+    position: absolute;
+    top: 56px;
+    left: 56px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,107,53,0.5);
+    color: #ffcba4;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(10px);
+  }
+
+  .card-1 .title-emoji {
+    font-size: 96px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 32px rgba(255,107,53,0.7));
+    line-height: 1;
+  }
+
+  .card-1 .title-sub {
+    font-size: 22px;
+    font-weight: 400;
+    color: #ffcba4;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  .card-1 .title-main {
+    font-size: 96px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 60px rgba(255,107,53,0.6);
+  }
+  .card-1 .title-main em {
+    background: linear-gradient(135deg, #ff6b35, #ffd700, #ff2d78);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+  }
+
+  .card-1 .title-desc {
+    margin-top: 28px;
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+
+  .card-1 .bottom-tag-row {
+    position: absolute;
+    bottom: 56px;
+    left: 56px;
+    display: flex;
+    gap: 10px;
+  }
+  .card-1 .btag {
+    background: rgba(255,107,53,0.2);
+    border: 1px solid rgba(255,107,53,0.4);
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 6px 16px;
+    border-radius: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 2 — 소맥파티란?
+  ══════════════════════════════════════ */
+  .card-2 {
+    background: linear-gradient(135deg, #080412 0%, #130820 50%, #1a0812 100%);
+  }
+
+  .card-2 .accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff6b35, #ffd700, #ff2d78, #ff6b35);
+  }
+
+  .card-2 .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,107,53,0.2);
+  }
+  .card-2 .dc-1 { width: 600px; height: 600px; top: -200px; right: -200px; }
+  .card-2 .dc-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+
+  .card-2 .content {
+    position: relative; z-index: 2;
+    max-width: 880px; width: 100%;
+    padding: 0 60px;
+  }
+
+  .card-2 .section-label {
+    font-size: 15px; font-weight: 500;
+    color: #ff9b6b; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  .card-2 .heading {
+    font-size: 62px; font-weight: 900;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 36px;
+  }
+  .card-2 .heading em { color: #ffcba4; font-style: normal; }
+
+  .card-2 .desc-box {
+    background: rgba(255,107,53,0.08);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-left: 4px solid #ff6b35;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+  }
+  .card-2 .desc-box p {
+    font-size: 22px; font-weight: 400;
+    color: rgba(255,255,255,0.85); line-height: 1.75;
+  }
+
+  .card-2 .keyword-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .card-2 .kw {
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.35);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffcba4;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 3 — 이런 분들께 딱!
+  ══════════════════════════════════════ */
+  .card-3 {
+    background: linear-gradient(145deg, #0c0518 0%, #1f0a2a 50%, #0d1520 100%);
+  }
+
+  .card-3 .bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(255,107,53,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(255,215,0,0.08) 0%, transparent 50%);
+  }
+
+  .card-3 .content {
+    position: relative; z-index: 2;
+    max-width: 880px; width: 100%;
+    padding: 0 60px;
+  }
+
+  .card-3 .section-label {
+    font-size: 15px; font-weight: 500;
+    color: #ff9b6b; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  .card-3 .heading {
+    font-size: 60px; font-weight: 900;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 48px;
+  }
+  .card-3 .heading em { color: #ffd700; font-style: normal; }
+
+  .card-3 .type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .card-3 .type-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .card-3 .type-icon {
+    font-size: 40px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-3 .type-text {}
+  .card-3 .type-title {
+    font-size: 22px; font-weight: 700;
+    color: #fff; margin-bottom: 6px;
+  }
+  .card-3 .type-desc {
+    font-size: 18px; font-weight: 300;
+    color: rgba(255,255,255,0.65); line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 4 — 파티 흐름
+  ══════════════════════════════════════ */
+  .card-4 {
+    background: linear-gradient(135deg, #080214 0%, #150828 60%, #1a0a06 100%);
+  }
+
+  .card-4 .content {
+    position: relative; z-index: 2;
+    max-width: 900px; width: 100%;
+    padding: 0 60px;
+  }
+
+  .card-4 .section-label {
+    font-size: 15px; font-weight: 500;
+    color: #ff9b6b; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  .card-4 .heading {
+    font-size: 60px; font-weight: 900;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 48px;
+  }
+
+  .card-4 .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .card-4 .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 32px;
+    bottom: 32px;
+    width: 2px;
+    background: linear-gradient(180deg, #ff6b35, #ffd700, #ff2d78);
+  }
+
+  .card-4 .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 20px 0;
+  }
+  .card-4 .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b35, #ffd700);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 24px rgba(255,107,53,0.5);
+  }
+  .card-4 .step-body {}
+  .card-4 .step-title {
+    font-size: 22px; font-weight: 700;
+    color: #ffcba4; margin-bottom: 6px;
+  }
+  .card-4 .step-desc {
+    font-size: 18px; font-weight: 300;
+    color: rgba(255,255,255,0.65); line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 5 — 소맥파티만의 특별함
+  ══════════════════════════════════════ */
+  .card-5 {
+    background: linear-gradient(145deg, #07021a 0%, #12062a 40%, #1c0a08 100%);
+  }
+
+  .card-5 .deco-blur-1 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,107,53,0.2) 0%, transparent 70%);
+    filter: blur(60px);
+    bottom: -150px; right: -100px;
+  }
+
+  .card-5 .content {
+    position: relative; z-index: 2;
+    max-width: 900px; width: 100%;
+    padding: 0 60px;
+  }
+
+  .card-5 .section-label {
+    font-size: 15px; font-weight: 500;
+    color: #ff9b6b; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  .card-5 .heading {
+    font-size: 56px; font-weight: 900;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 44px;
+  }
+  .card-5 .heading em {
+    background: linear-gradient(135deg, #ff6b35, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+  }
+
+  .card-5 .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .card-5 .feat-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,107,53,0.2);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-5 .feat-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b35, #ffd700);
+  }
+  .card-5 .feat-emoji {
+    font-size: 44px;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .card-5 .feat-title {
+    font-size: 20px; font-weight: 700;
+    color: #ffcba4; margin-bottom: 10px;
+  }
+  .card-5 .feat-desc {
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.65); line-height: 1.55;
+  }
+
+  /* ══════════════════════════════════════
+     CARD 6 — CTA
+  ══════════════════════════════════════ */
+  .card-6 {
+    background: linear-gradient(145deg, #08021c 0%, #1a0538 40%, #2a0a10 100%);
+  }
+
+  .card-6 .orb-cta-1 {
+    position: absolute;
+    width: 650px; height: 650px;
+    background: radial-gradient(circle, rgba(255,107,53,0.25) 0%, transparent 65%);
+    filter: blur(70px);
+    top: -200px; left: -180px;
+  }
+  .card-6 .orb-cta-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 65%);
+    filter: blur(70px);
+    bottom: -150px; right: -120px;
+  }
+  .card-6 .orb-cta-3 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,45,120,0.2) 0%, transparent 65%);
+    filter: blur(70px);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .card-6 .content {
+    position: relative; z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 880px; width: 100%;
+    padding: 0 60px;
+  }
+
+  .card-6 .cta-label {
+    font-size: 16px; font-weight: 500;
+    color: #ff9b6b; letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+
+  .card-6 .cta-heading {
+    font-size: 72px; font-weight: 900;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .card-6 .cta-heading em {
+    background: linear-gradient(135deg, #ff6b35, #ffd700, #ff2d78);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+  }
+
+  .card-6 .cta-sub {
+    font-size: 22px; font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    margin-bottom: 52px;
+    letter-spacing: 0.02em;
+  }
+
+  .card-6 .free-badge {
+    background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,215,0,0.15));
+    border: 1px solid rgba(255,107,53,0.5);
+    border-radius: 100px;
+    padding: 14px 36px;
+    font-size: 20px; font-weight: 700;
+    color: #ffcba4;
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+  }
+
+  .card-6 .url-btn {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffd700 50%, #ff2d78 100%);
+    border-radius: 100px;
+    padding: 24px 72px;
+    font-size: 32px; font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 48px rgba(255,107,53,0.5);
+    margin-bottom: 28px;
+  }
+
+  .card-6 .cta-note {
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ CARD 1 — 타이틀 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 1 / 6 &nbsp;·&nbsp; 2026.12.01</div>
+  <div class="card card-1">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="category-pill">파티원 카테고리 소개</div>
+    <div class="slide-no">01 / 06</div>
+
+    <div class="title-emoji">🍺</div>
+    <div class="title-sub">파티원 9대 카테고리</div>
+    <div class="title-main">소맥<em>파티.</em></div>
+    <div class="title-desc">
+      소주 + 맥주 = 무한 케미.<br>
+      연말 왁자지껄, 가장 한국적인 파티 문화
+    </div>
+
+    <div class="bottom-tag-row">
+      <span class="btag"># 소맥파티</span>
+      <span class="btag"># 연말파티</span>
+      <span class="btag"># 왁자지껄</span>
+      <span class="btag"># 파티원</span>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 2 — 소맥파티란? ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 2 / 6 &nbsp;·&nbsp; 소맥파티란?</div>
+  <div class="card card-2">
+    <div class="accent-line"></div>
+    <div class="deco-circle dc-1"></div>
+    <div class="deco-circle dc-2"></div>
+
+    <div class="slide-no">02 / 06</div>
+
+    <div class="content">
+      <div class="section-label">What is 소맥파티?</div>
+      <div class="heading">소맥 한 잔으로<br>친해지는 <em>마법</em></div>
+
+      <div class="desc-box">
+        <p>
+          소주 + 맥주의 황금 비율 소맥을 함께 만들고 마시며<br>
+          어색함 없이 빠르게 친해지는 <strong>왁자지껄 파티</strong>예요.<br>
+          게임, 대화, 웃음이 끊이지 않는 가장 한국적인 술자리 문화!
+        </p>
+      </div>
+
+      <div class="keyword-row">
+        <span class="kw">🍺 소맥 황금 비율</span>
+        <span class="kw">🎲 술게임</span>
+        <span class="kw">😂 웃음 보장</span>
+        <span class="kw">🔥 빠른 친밀감</span>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 3 — 이런 분들께 딱! ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 3 / 6 &nbsp;·&nbsp; 이런 분들께 딱!</div>
+  <div class="card card-3">
+    <div class="bg-pattern"></div>
+    <div class="slide-no">03 / 06</div>
+
+    <div class="content">
+      <div class="section-label">Who is it for?</div>
+      <div class="heading">이런 사람이라면<br><em>바로 여기</em></div>
+
+      <div class="type-list">
+        <div class="type-item">
+          <div class="type-icon">🎄</div>
+          <div class="type-text">
+            <div class="type-title">연말 모임이 기다려지는 당신</div>
+            <div class="type-desc">12월의 들뜬 분위기를 낯선 사람들과 함께 즐기고 싶다면!</div>
+          </div>
+        </div>
+        <div class="type-item">
+          <div class="type-icon">🗣️</div>
+          <div class="type-text">
+            <div class="type-title">활발하고 에너지 넘치는 성격</div>
+            <div class="type-desc">게임, 수다, 웃음소리 가득한 분위기를 좋아하는 분께 딱!</div>
+          </div>
+        </div>
+        <div class="type-item">
+          <div class="type-icon">🤝</div>
+          <div class="type-text">
+            <div class="type-title">새 인연, 빠르게 사귀고 싶다면</div>
+            <div class="type-desc">소맥 한 잔이면 처음 본 사람도 오래된 친구처럼 가까워져요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 4 — 파티 흐름 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 4 / 6 &nbsp;·&nbsp; 파티 진행 방식</div>
+  <div class="card card-4">
+    <div class="slide-no">04 / 06</div>
+
+    <div class="content">
+      <div class="section-label">How it goes</div>
+      <div class="heading">파티 흐름 한눈에</div>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">입장 &amp; 자리 배정</div>
+            <div class="step-desc">파티원 앱 QR로 입장 확인, 무작위 자리 배정으로 새로운 만남 시작!</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">소맥 황금 비율 챌린지 🍺</div>
+            <div class="step-desc">각자가 생각하는 최고의 소맥 비율을 공개하며 첫 대화 시작.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">술게임 &amp; 미니 이벤트</div>
+            <div class="step-desc">박수게임, 왕게임, 번호 게임 등 왁자지껄 단체 게임으로 분위기 UP!</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">자유 대화 &amp; 번호 교환</div>
+            <div class="step-desc">마음이 맞는 사람과 자유롭게 어울리며 연결의 마법을 경험해요.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">2차 옵션 (선택)</div>
+            <div class="step-desc">노래방, 바, 카페 — 맘 맞는 멤버들끼리 2차로 이어가도 OK!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 5 — 소맥파티만의 특별함 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 5 / 6 &nbsp;·&nbsp; 소맥파티만의 특별함</div>
+  <div class="card card-5">
+    <div class="deco-blur-1"></div>
+    <div class="slide-no">05 / 06</div>
+
+    <div class="content">
+      <div class="section-label">Why 소맥파티?</div>
+      <div class="heading">파티원 소맥파티만의<br><em>특별한 이유</em></div>
+
+      <div class="feat-grid">
+        <div class="feat-item">
+          <span class="feat-emoji">🛡️</span>
+          <div class="feat-title">검증된 호스트</div>
+          <div class="feat-desc">전국 60곳+ 파티원 공식 검증 주점. 쾌적하고 안전한 공간 보장.</div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-emoji">👩‍🦰</span>
+          <div class="feat-title">여성 참가비 0원</div>
+          <div class="feat-desc">여성은 무조건 무료! 부담 없이 왁자지껄 파티를 즐겨요.</div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-emoji">⚖️</span>
+          <div class="feat-title">남녀 균형 편성</div>
+          <div class="feat-desc">파티원이 직접 성비를 관리해 어색하지 않은 균형 있는 자리 구성.</div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-emoji">🎲</span>
+          <div class="feat-title">진행 프로그램</div>
+          <div class="feat-desc">호스트가 게임 진행을 도와줘서 혼자 가도 절대 심심하지 않아요!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 6 — CTA ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 6 / 6 &nbsp;·&nbsp; CTA</div>
+  <div class="card card-6">
+    <div class="orb-cta-1"></div>
+    <div class="orb-cta-2"></div>
+    <div class="orb-cta-3"></div>
+
+    <div class="slide-no">06 / 06</div>
+
+    <div class="content">
+      <div class="cta-label">Join 소맥파티 · 여성 무료</div>
+      <div class="cta-heading">이번 연말,<br><em>소맥 한 잔</em>으로<br>새 인연 만들기</div>
+
+      <div class="cta-sub">
+        전국 60곳+ 검증된 호스트 &nbsp;·&nbsp; 여성 참가비 0원<br>
+        지금 바로 파티를 찾아보세요!
+      </div>
+
+      <div class="free-badge">🎉 여성 참가비 0원 · 무료 참가</div>
+
+      <div class="url-btn">party.it.kr</div>
+
+      <div class="cta-note">파티원 — 특별한 만남을 만들어드립니다</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
