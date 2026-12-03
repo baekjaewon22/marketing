@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이번 주 파티 미리보기 | 2026-12-03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #060810;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.4;
+    color: #fff;
+    z-index: 10;
+  }
+
+  /* ──────────── CARD 1 — 커버 ──────────── */
+  .card1 {
+    background: linear-gradient(145deg, #0d0d1a 0%, #1a0a2e 40%, #2d0a4e 70%, #1a0520 100%);
+  }
+
+  .card1 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+  }
+  .card1 .g1 { width: 600px; height: 600px; background: #7c3aed; top: -150px; right: -100px; }
+  .card1 .g2 { width: 400px; height: 400px; background: #ec4899; bottom: -100px; left: -50px; }
+  .card1 .g3 { width: 300px; height: 300px; background: #3b82f6; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .card1 .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .card1 .week-badge {
+    background: rgba(124,58,237,0.3);
+    border: 1px solid rgba(167,139,250,0.5);
+    border-radius: 100px;
+    padding: 10px 32px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #c4b5fd;
+    letter-spacing: 0.1em;
+  }
+
+  .card1 .main-title {
+    font-size: 72px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 4px 30px rgba(124,58,237,0.6);
+  }
+
+  .card1 .main-title span {
+    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card1 .sub {
+    font-size: 26px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  .card1 .date-pill {
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border-radius: 100px;
+    padding: 14px 48px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+
+  /* ──────────── CARD 2 — 파티 1: 비주얼파티 ──────────── */
+  .card2 {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  }
+
+  .card2 .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .card2 .dc1 { width: 700px; height: 700px; top: -200px; right: -200px; }
+  .card2 .dc2 { width: 450px; height: 450px; bottom: -150px; left: -100px; }
+
+  .card2 .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .party-number {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .category-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 10px 24px;
+    width: fit-content;
+  }
+
+  .category-tag .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .category-tag .cat-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.08em;
+  }
+
+  .party-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .party-title-block .p-title {
+    font-size: 54px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  .party-title-block .p-desc {
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .info-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .info-item .i-label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .info-item .i-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .free-badge {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    border-radius: 100px;
+    padding: 14px 36px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    width: fit-content;
+    letter-spacing: 0.05em;
+  }
+
+  /* ──────────── CARD 3 — 파티 2: 도파민파티 ──────────── */
+  .card3 {
+    background: linear-gradient(135deg, #1a0520 0%, #3d0a3d 40%, #1a1a40 100%);
+  }
+
+  /* ──────────── CARD 4 — 파티 3: 소개팅(로테이션) ──────────── */
+  .card4 {
+    background: linear-gradient(135deg, #0a1a0a 0%, #0d2d1a 40%, #052525 100%);
+  }
+
+  /* ──────────── CARD 5 — 이번 주 전체 일정표 ──────────── */
+  .card5 {
+    background: #080812;
+  }
+
+  .card5 .bg-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .card5 .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card5 .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .card5 .big-title {
+    font-size: 56px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  .schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 28px;
+  }
+
+  .schedule-row .s-day {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.4);
+    width: 36px;
+    flex-shrink: 0;
+  }
+
+  .schedule-row .s-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  .schedule-row .s-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .schedule-row .s-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .schedule-row .s-meta {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .schedule-row .s-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+
+  .badge-free { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+  .badge-hot { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+  .badge-new { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(165,180,252,0.3); }
+
+  /* ──────────── CARD 6 — CTA ──────────── */
+  .card6 {
+    background: linear-gradient(145deg, #0d0d1a 0%, #1e0a3c 50%, #0d0d1a 100%);
+  }
+
+  .card6 .bg-glow { position: absolute; border-radius: 50%; filter: blur(100px); }
+  .card6 .cg1 { width: 500px; height: 500px; background: #7c3aed; opacity: 0.4; top: -100px; left: 50%; transform: translateX(-50%); }
+  .card6 .cg2 { width: 400px; height: 400px; background: #ec4899; opacity: 0.25; bottom: -50px; left: 50%; transform: translateX(-50%); }
+
+  .card6 .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .card6 .cta-eyebrow {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .card6 .cta-title {
+    font-size: 68px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .card6 .cta-title span {
+    background: linear-gradient(90deg, #a78bfa, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card6 .cta-sub {
+    font-size: 26px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 760px;
+  }
+
+  .card6 .cta-url-box {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(167,139,250,0.4);
+    border-radius: 20px;
+    padding: 28px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card6 .cta-url-label {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .card6 .cta-url {
+    font-size: 44px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.03em;
+  }
+
+  .card6 .cta-free-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card6 .cta-free-pill {
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border-radius: 100px;
+    padding: 14px 40px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+
+  .card6 .cta-free-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .card6 .cta-host-text {
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.45);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ CARD 1: 커버 ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 1 / 6</div>
+  <div class="card card1">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+
+    <div class="content">
+      <div class="week-badge">THIS WEEK PARTY</div>
+      <div class="main-title">
+        이번 주<br><span>파티 미리보기</span>
+      </div>
+      <div class="sub">
+        12월 첫 주, 어떤 파티가 기다리고 있을까요?<br>
+        지금 바로 확인하세요
+      </div>
+      <div class="date-pill">12월 03일 (목) — 12월 07일 (일)</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARD 2: 파티 1 — 비주얼파티 ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 2 / 6</div>
+  <div class="card card2">
+    <div class="deco-circle dc1"></div>
+    <div class="deco-circle dc2"></div>
+
+    <div class="content">
+      <div class="party-number">PARTY 01</div>
+
+      <div class="category-tag">
+        <div class="dot" style="background: #a78bfa;"></div>
+        <div class="cat-name">비주얼파티</div>
+      </div>
+
+      <div class="party-title-block">
+        <div class="p-title">
+          서울 강남<br>
+          비주얼파티 🎉
+        </div>
+        <div class="p-desc">
+          외모 선호도 없이, 분위기로 연결되는<br>
+          세련된 소셜 파티
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="i-label">DATE</div>
+          <div class="i-value">12월 05일 (토)</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">TIME</div>
+          <div class="i-value">오후 7:00</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">LOCATION</div>
+          <div class="i-value">강남역 5분</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">연령대</div>
+          <div class="i-value">95년생 이후</div>
+        </div>
+      </div>
+
+      <div class="free-badge">여성 참가비 0원 🎁</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARD 3: 파티 2 — 도파민파티 ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 3 / 6</div>
+  <div class="card card3">
+    <div class="deco-circle dc1" style="border-color: rgba(236,72,153,0.15);"></div>
+    <div class="deco-circle dc2" style="border-color: rgba(236,72,153,0.1);"></div>
+
+    <div class="content">
+      <div class="party-number">PARTY 02</div>
+
+      <div class="category-tag">
+        <div class="dot" style="background: #f97316;"></div>
+        <div class="cat-name">도파민파티</div>
+      </div>
+
+      <div class="party-title-block">
+        <div class="p-title">
+          홍대 도파민<br>
+          파티 ⚡
+        </div>
+        <div class="p-desc">
+          에너지 넘치는 게임 & 미션으로<br>
+          자연스럽게 친해지는 파티
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="i-label">DATE</div>
+          <div class="i-value">12월 06일 (토)</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">TIME</div>
+          <div class="i-value">오후 6:30</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">LOCATION</div>
+          <div class="i-value">홍대입구역 3분</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">연령대</div>
+          <div class="i-value">97년생 이후</div>
+        </div>
+      </div>
+
+      <div class="free-badge" style="background: linear-gradient(90deg, #f97316, #ec4899);">여성 참가비 0원 🎁</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARD 4: 파티 3 — 소개팅(로테이션) ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 4 / 6</div>
+  <div class="card card4">
+    <div class="deco-circle dc1" style="border-color: rgba(16,185,129,0.15);"></div>
+    <div class="deco-circle dc2" style="border-color: rgba(16,185,129,0.1);"></div>
+
+    <!-- extra glow -->
+    <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:#065f46;filter:blur(100px);opacity:0.4;top:-100px;right:-100px;"></div>
+    <div style="position:absolute;width:350px;height:350px;border-radius:50%;background:#10b981;filter:blur(80px);opacity:0.2;bottom:-80px;left:-60px;"></div>
+
+    <div class="content">
+      <div class="party-number">PARTY 03</div>
+
+      <div class="category-tag">
+        <div class="dot" style="background: #34d399;"></div>
+        <div class="cat-name">소개팅 (로테이션)</div>
+      </div>
+
+      <div class="party-title-block">
+        <div class="p-title">
+          이태원 로테이션<br>
+          소개팅 💚
+        </div>
+        <div class="p-desc">
+          앉은 자리 바꿔가며<br>
+          모두와 1:1 대화하는 소개팅 파티
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="i-label">DATE</div>
+          <div class="i-value">12월 07일 (일)</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">TIME</div>
+          <div class="i-value">오후 5:00</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">LOCATION</div>
+          <div class="i-value">이태원역 2분</div>
+        </div>
+        <div class="info-item">
+          <div class="i-label">연령대</div>
+          <div class="i-value">93년생 이후</div>
+        </div>
+      </div>
+
+      <div class="free-badge" style="background: linear-gradient(90deg, #059669, #34d399);">여성 참가비 0원 🎁</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARD 5: 전체 주간 일정표 ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 5 / 6</div>
+  <div class="card card5">
+    <div class="bg-lines"></div>
+
+    <div class="content">
+      <div class="card5 section-title">WEEKLY SCHEDULE</div>
+      <div class="card5 big-title">
+        이번 주<br>파티 일정표
+      </div>
+
+      <div class="schedule-list">
+        <div class="schedule-row">
+          <div class="s-day">목</div>
+          <div class="s-divider"></div>
+          <div class="s-info">
+            <div class="s-name">부산 혼술바 나이트</div>
+            <div class="s-meta">서면역 · 오후 8:00 · 95년생 이후</div>
+          </div>
+          <div class="s-badge badge-new">NEW</div>
+        </div>
+
+        <div class="schedule-row">
+          <div class="s-day">금</div>
+          <div class="s-divider"></div>
+          <div class="s-info">
+            <div class="s-name">수원 와인파티</div>
+            <div class="s-meta">수원역 · 오후 7:30 · 90년생 이후</div>
+          </div>
+          <div class="s-badge badge-free">무료</div>
+        </div>
+
+        <div class="schedule-row">
+          <div class="s-day">토</div>
+          <div class="s-divider"></div>
+          <div class="s-info">
+            <div class="s-name">강남 비주얼파티</div>
+            <div class="s-meta">강남역 · 오후 7:00 · 95년생 이후</div>
+          </div>
+          <div class="s-badge badge-hot">HOT</div>
+        </div>
+
+        <div class="schedule-row">
+          <div class="s-day">토</div>
+          <div class="s-divider"></div>
+          <div class="s-info">
+            <div class="s-name">홍대 도파민파티</div>
+            <div class="s-meta">홍대입구역 · 오후 6:30 · 97년생 이후</div>
+          </div>
+          <div class="s-badge badge-hot">HOT</div>
+        </div>
+
+        <div class="schedule-row">
+          <div class="s-day">일</div>
+          <div class="s-divider"></div>
+          <div class="s-info">
+            <div class="s-name">이태원 로테이션 소개팅</div>
+            <div class="s-meta">이태원역 · 오후 5:00 · 93년생 이후</div>
+          </div>
+          <div class="s-badge badge-new">NEW</div>
+        </div>
+      </div>
+
+      <div style="font-size:17px; color:rgba(255,255,255,0.35); font-weight:400;">
+        * 모든 파티 여성 참가비 무료 · 전국 60곳+ 검증된 호스트
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARD 6: CTA ══════════════ -->
+<div class="card-wrapper">
+  <div class="card-label">SLIDE 6 / 6</div>
+  <div class="card card6">
+    <div class="bg-glow cg1"></div>
+    <div class="bg-glow cg2"></div>
+
+    <div class="content">
+      <div class="cta-eyebrow">JOIN THE PARTY</div>
+
+      <div class="cta-title">
+        지금 바로<br>
+        <span>파티 신청하기</span>
+      </div>
+
+      <div class="cta-sub">
+        전국 60곳+ 검증된 호스트<br>
+        여성 참가비 0원 — 특별한 만남이 기다립니다
+      </div>
+
+      <div class="cta-url-box">
+        <div class="cta-url-label">지금 확인하세요</div>
+        <div class="cta-url">party.it.kr</div>
+      </div>
+
+      <div class="cta-free-row">
+        <div class="cta-free-pill">여성 참가비 0원</div>
+        <div class="cta-free-dot"></div>
+        <div class="cta-host-text">호스트 문의도 환영합니다</div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
