@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>참가자 후기 | 2026-12-04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #060810;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.4;
+    color: #fff;
+    z-index: 10;
+  }
+
+  /* ──────────── CARD 1 — 커버 ──────────── */
+  .card1 {
+    background: linear-gradient(145deg, #0d0d1a 0%, #1a0a2e 40%, #2d0a4e 70%, #1a0520 100%);
+  }
+
+  .card1 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .card1 .g1 { width: 600px; height: 600px; background: #7c3aed; opacity: 0.55; top: -150px; right: -100px; }
+  .card1 .g2 { width: 400px; height: 400px; background: #ec4899; opacity: 0.45; bottom: -100px; left: -50px; }
+  .card1 .g3 { width: 300px; height: 300px; background: #f59e0b; opacity: 0.25; top: 60%; left: 60%; transform: translate(-50%,-50%); }
+
+  .card1 .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .card1 .badge {
+    background: rgba(236,72,153,0.25);
+    border: 1px solid rgba(236,72,153,0.5);
+    color: #f9a8d4;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 10px 32px;
+    border-radius: 100px;
+    backdrop-filter: blur(8px);
+  }
+
+  .card1 .stars {
+    display: flex;
+    gap: 8px;
+  }
+  .card1 .star {
+    font-size: 36px;
+  }
+
+  .card1 h1 {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .card1 h1 span {
+    background: linear-gradient(90deg, #f9a8d4, #c084fc, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card1 .sub {
+    font-size: 26px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .card1 .review-preview {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .card1 .rp-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 17px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 100px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* ──────────── CARD 2 — 후기 1 ──────────── */
+  .card2 {
+    background: linear-gradient(160deg, #0f0820 0%, #1e0b35 50%, #0a1428 100%);
+  }
+
+  .card2 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card2 .g1 { width: 500px; height: 500px; background: #9333ea; opacity: 0.35; top: -100px; left: -100px; }
+  .card2 .g2 { width: 350px; height: 350px; background: #ec4899; opacity: 0.3; bottom: -80px; right: -60px; }
+
+  .card2 .content {
+    position: relative;
+    z-index: 2;
+    width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .card2 .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .card2 .section-label .num {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #9333ea, #ec4899);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .card2 .section-label .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    backdrop-filter: blur(12px);
+  }
+
+  .reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .reviewer-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .reviewer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .reviewer-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .reviewer-detail {
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+  }
+  .reviewer-stars {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+    font-size: 26px;
+  }
+
+  .review-quote {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .review-quote em {
+    font-style: normal;
+    background: linear-gradient(90deg, #f9a8d4, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .review-body {
+    font-size: 20px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+  }
+
+  .review-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .review-tag {
+    background: rgba(147,51,234,0.2);
+    border: 1px solid rgba(147,51,234,0.4);
+    color: #c084fc;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 18px;
+    border-radius: 100px;
+  }
+
+  /* ──────────── CARD 3 — 후기 2 ──────────── */
+  .card3 {
+    background: linear-gradient(160deg, #0a1520 0%, #0d1a30 50%, #120828 100%);
+  }
+
+  .card3 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card3 .g1 { width: 450px; height: 450px; background: #0ea5e9; opacity: 0.25; top: -80px; right: -80px; }
+  .card3 .g2 { width: 350px; height: 350px; background: #8b5cf6; opacity: 0.3; bottom: -80px; left: 100px; }
+
+  .card3 .content {
+    position: relative;
+    z-index: 2;
+    width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .card3 .section-label .num {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  }
+
+  /* ──────────── CARD 4 — 후기 3 ──────────── */
+  .card4 {
+    background: linear-gradient(160deg, #100820 0%, #1a0f30 50%, #0d1520 100%);
+  }
+
+  .card4 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card4 .g1 { width: 500px; height: 500px; background: #ec4899; opacity: 0.25; bottom: -150px; right: -100px; }
+  .card4 .g2 { width: 350px; height: 350px; background: #f59e0b; opacity: 0.2; top: -60px; left: -60px; }
+
+  .card4 .content {
+    position: relative;
+    z-index: 2;
+    width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .card4 .section-label .num {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+  }
+
+  /* ──────────── CARD 5 — 후기 통계 ──────────── */
+  .card5 {
+    background: linear-gradient(145deg, #0d0d1a 0%, #1a0a2e 50%, #0d1a28 100%);
+  }
+
+  .card5 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+  .card5 .g1 { width: 550px; height: 550px; background: #7c3aed; opacity: 0.4; top: -150px; left: -100px; }
+  .card5 .g2 { width: 400px; height: 400px; background: #0ea5e9; opacity: 0.25; bottom: -100px; right: -80px; }
+
+  .card5 .content {
+    position: relative;
+    z-index: 2;
+    width: 880px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .card5 .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+  .card5 .heading .label {
+    background: rgba(124,58,237,0.3);
+    border: 1px solid rgba(124,58,237,0.5);
+    color: #c084fc;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 8px 28px;
+    border-radius: 100px;
+  }
+  .card5 .heading h2 {
+    font-size: 56px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .card5 .heading h2 span {
+    background: linear-gradient(90deg, #c084fc, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(12px);
+  }
+
+  .stat-box .stat-num {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-box .stat-label {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .stat-box.purple .stat-num { color: #c084fc; }
+  .stat-box.pink .stat-num { color: #f9a8d4; }
+  .stat-box.blue .stat-num { color: #93c5fd; }
+  .stat-box.gold .stat-num { color: #fcd34d; }
+
+  .bar-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .bar-label {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    width: 160px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 100px;
+  }
+  .bar-pct {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    width: 54px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ──────────── CARD 6 — CTA ──────────── */
+  .card6 {
+    background: linear-gradient(145deg, #0d0d1a 0%, #1a0a2e 40%, #2d0a4e 70%, #1a0520 100%);
+  }
+
+  .card6 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .card6 .g1 { width: 600px; height: 600px; background: #7c3aed; opacity: 0.5; top: -200px; left: -100px; }
+  .card6 .g2 { width: 500px; height: 500px; background: #ec4899; opacity: 0.4; bottom: -150px; right: -100px; }
+  .card6 .g3 { width: 300px; height: 300px; background: #3b82f6; opacity: 0.25; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .card6 .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .card6 .cta-badge {
+    background: rgba(236,72,153,0.2);
+    border: 1px solid rgba(236,72,153,0.4);
+    color: #f9a8d4;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 10px 32px;
+    border-radius: 100px;
+    backdrop-filter: blur(8px);
+  }
+
+  .card6 h2 {
+    font-size: 60px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .card6 h2 span {
+    background: linear-gradient(90deg, #f9a8d4, #c084fc, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card6 .perks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+  .card6 .perk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 14px 36px;
+    backdrop-filter: blur(8px);
+    width: 560px;
+    justify-content: center;
+  }
+  .card6 .perk-icon { font-size: 26px; }
+  .card6 .perk-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .card6 .cta-url-box {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    border-radius: 24px;
+    padding: 32px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 20px 60px rgba(124,58,237,0.5);
+  }
+  .card6 .cta-action {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.08em;
+  }
+  .card6 .cta-url {
+    font-size: 44px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+
+  .card6 .free-banner {
+    background: rgba(252,211,77,0.15);
+    border: 1px solid rgba(252,211,77,0.35);
+    color: #fcd34d;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 14px 48px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<!-- CARD 1 — 커버 -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 1 / 6</div>
+  <div class="card card1">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+    <div class="content">
+      <div class="badge">✨ 실제 참가자 후기</div>
+      <div class="stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+      <h1>처음이었는데<br><span>정말 좋았어요</span></h1>
+      <div class="sub">파티원 참가자들의<br>솔직한 경험담을 들어보세요</div>
+      <div class="review-preview">
+        <div class="rp-chip">💜 무료 참가</div>
+        <div class="rp-chip">🎉 새로운 인연</div>
+        <div class="rp-chip">🔒 안전한 파티</div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- CARD 2 — 후기 1 -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 2 / 6</div>
+  <div class="card card2">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="content">
+      <div class="section-label">
+        <div class="num">1</div>
+        <div class="title">Review</div>
+      </div>
+      <div class="review-card">
+        <div class="reviewer-info">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #9333ea, #ec4899);">지</div>
+          <div class="reviewer-meta">
+            <div class="reviewer-name">지연 님 · 27세</div>
+            <div class="reviewer-detail">비주얼파티 첫 참가 후기</div>
+          </div>
+          <div class="reviewer-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="review-quote">"솔직히 처음엔 <em>무료라서 의심</em>했어요 😅<br>근데 진짜 0원이더라고요!"</div>
+        <div class="review-body">
+          친구랑 둘이 갔는데 분위기가 너무 좋았어요.
+          호스트분이 아이스브레이킹을 도와줘서
+          어색함도 금방 사라졌고, 2시간이 순삭이었어요.
+          다음 달에 또 신청했어요 ☺️
+        </div>
+        <div class="review-tags">
+          <span class="review-tag">#비주얼파티</span>
+          <span class="review-tag">#강남</span>
+          <span class="review-tag">#여성무료</span>
+          <span class="review-tag">#재방문</span>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- CARD 3 — 후기 2 -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 3 / 6</div>
+  <div class="card card3">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="content">
+      <div class="section-label">
+        <div class="num" style="background: linear-gradient(135deg, #0ea5e9, #8b5cf6);">2</div>
+        <div class="title">Review</div>
+      </div>
+      <div class="review-card">
+        <div class="reviewer-info">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">수</div>
+          <div class="reviewer-meta">
+            <div class="reviewer-name">수빈 님 · 24세</div>
+            <div class="reviewer-detail">내향인파티 참가 후기</div>
+          </div>
+          <div class="reviewer-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="review-quote">"내향인파티라서 <em>혼자 가도 부담 없었어요</em> 🙂<br>억지로 말 안 해도 돼서 좋았어요."</div>
+        <div class="review-body">
+          평소에 사람 만나는 게 힘들었는데
+          내향인파티는 조용히 옆 사람이랑 천천히
+          대화할 수 있는 분위기였어요.
+          오히려 더 깊은 얘기를 나눈 것 같아서 좋았어요!
+        </div>
+        <div class="review-tags">
+          <span class="review-tag">#내향인파티</span>
+          <span class="review-tag">#홍대</span>
+          <span class="review-tag">#혼자참가</span>
+          <span class="review-tag">#소규모</span>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- CARD 4 — 후기 3 -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 4 / 6</div>
+  <div class="card card4">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="content">
+      <div class="section-label">
+        <div class="num" style="background: linear-gradient(135deg, #f59e0b, #ec4899);">3</div>
+        <div class="title">Review</div>
+      </div>
+      <div class="review-card">
+        <div class="reviewer-info">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">하</div>
+          <div class="reviewer-meta">
+            <div class="reviewer-name">하은 님 · 30세</div>
+            <div class="reviewer-detail">소개팅(로테이션) 참가 후기</div>
+          </div>
+          <div class="reviewer-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="review-quote">"로테이션 방식이라 <em>많은 사람을 만날 수 있어서</em><br>효율적이었어요 💘"</div>
+        <div class="review-body">
+          앱 소개팅이 지쳐서 오프라인으로 왔는데
+          정말 달랐어요! 짧게라도 직접 대화하니까
+          느낌을 바로 알 수 있고, 연락처도 자연스럽게
+          교환했어요. 여성은 무료니까 부담도 없고요 😊
+        </div>
+        <div class="review-tags">
+          <span class="review-tag">#소개팅</span>
+          <span class="review-tag">#로테이션</span>
+          <span class="review-tag">#신촌</span>
+          <span class="review-tag">#연락처교환</span>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- CARD 5 — 후기 통계 -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 5 / 6</div>
+  <div class="card card5">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="content">
+      <div class="heading">
+        <div class="label">📊 파티원 참가자 데이터</div>
+        <h2>숫자로 보는<br><span>파티원 만족도</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box purple">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">전체 만족도</div>
+        </div>
+        <div class="stat-box pink">
+          <div class="stat-num">87%</div>
+          <div class="stat-label">재참가 의향</div>
+        </div>
+        <div class="stat-box blue">
+          <div class="stat-num">60곳+</div>
+          <div class="stat-label">전국 검증 호스트</div>
+        </div>
+        <div class="stat-box gold">
+          <div class="stat-num">0원</div>
+          <div class="stat-label">여성 참가비</div>
+        </div>
+      </div>
+      <div class="bar-section">
+        <div class="bar-row">
+          <div class="bar-label">안전하다고 느꼈다</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:95%; background: linear-gradient(90deg, #9333ea, #c084fc);"></div>
+          </div>
+          <div class="bar-pct">95%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">새로운 인연을 만났다</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:82%; background: linear-gradient(90deg, #ec4899, #f9a8d4);"></div>
+          </div>
+          <div class="bar-pct">82%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">주변에 추천하고 싶다</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:91%; background: linear-gradient(90deg, #0ea5e9, #93c5fd);"></div>
+          </div>
+          <div class="bar-pct">91%</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- CARD 6 — CTA -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 6 / 6</div>
+  <div class="card card6">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+    <div class="content">
+      <div class="cta-badge">🎉 지금 바로 참가 신청</div>
+      <h2>당신도<br><span>특별한 만남</span>을<br>경험해 보세요</h2>
+      <div class="perks">
+        <div class="perk">
+          <span class="perk-icon">💜</span>
+          <span class="perk-text">여성 참가비 완전 무료</span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🏠</span>
+          <span class="perk-text">전국 60곳+ 검증된 호스트</span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🛡️</span>
+          <span class="perk-text">안전하고 검증된 파티</span>
+        </div>
+      </div>
+      <div class="cta-url-box">
+        <div class="cta-action">지금 파티 둘러보기</div>
+        <div class="cta-url">party.it.kr</div>
+      </div>
+      <div class="free-banner">⚡ 여성 참가비 0원 — 무료로 시작하세요</div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
