@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12월 연말 파티 시즌 | 2026-12-05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #07060f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.35;
+    color: #fff;
+    z-index: 10;
+  }
+
+  /* ──────────── CARD 1 — 커버 ──────────── */
+  .card1 {
+    background: linear-gradient(150deg, #030b1a 0%, #061428 40%, #0a1f3d 70%, #0d1035 100%);
+  }
+
+  .card1 .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .card1 .stars::before,
+  .card1 .stars::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+      80px 60px 0 1px rgba(255,255,255,0.8),
+      200px 120px 0 0.5px rgba(255,255,255,0.6),
+      350px 80px 0 1px rgba(255,255,255,0.9),
+      500px 150px 0 0.5px rgba(255,255,255,0.7),
+      620px 90px 0 1px rgba(255,255,255,0.8),
+      750px 60px 0 0.5px rgba(255,255,255,0.6),
+      900px 130px 0 1px rgba(255,255,255,0.9),
+      130px 250px 0 0.5px rgba(255,255,255,0.5),
+      280px 300px 0 1px rgba(255,255,255,0.7),
+      420px 220px 0 0.5px rgba(255,255,255,0.6),
+      600px 280px 0 1px rgba(255,255,255,0.8),
+      820px 240px 0 0.5px rgba(255,255,255,0.6),
+      960px 300px 0 1px rgba(255,255,255,0.7),
+      50px 400px 0 0.5px rgba(255,255,255,0.5),
+      170px 480px 0 1px rgba(255,255,255,0.4),
+      330px 450px 0 0.5px rgba(255,255,255,0.6),
+      700px 420px 0 1px rgba(255,255,255,0.5),
+      900px 460px 0 0.5px rgba(255,255,255,0.6);
+    width: 1px;
+    height: 1px;
+  }
+
+  .card1 .snow-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card1 .sg1 { width: 500px; height: 500px; background: #1a4a8a; opacity: 0.6; top: -150px; left: -100px; }
+  .card1 .sg2 { width: 400px; height: 400px; background: #c8e6ff; opacity: 0.15; top: 50px; right: -80px; }
+  .card1 .sg3 { width: 600px; height: 350px; background: #2255aa; opacity: 0.5; bottom: -100px; right: -100px; }
+  .card1 .sg4 { width: 350px; height: 350px; background: #ff6eb4; opacity: 0.2; bottom: 100px; left: 100px; }
+
+  .card1 .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card1 .season-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 10px 24px;
+    color: #c8e6ff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .card1 .snowflake-icon {
+    font-size: 18px;
+  }
+
+  .card1 .main-title {
+    color: #fff;
+    font-size: 78px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .card1 .main-title .highlight {
+    background: linear-gradient(135deg, #64b5f6 0%, #c8e6ff 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card1 .sub-title {
+    color: rgba(200,230,255,0.8);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  .card1 .cta-pill {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    border-radius: 50px;
+    padding: 16px 44px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 32px rgba(66,165,245,0.4);
+  }
+
+  /* Snowflakes animation */
+  .snowflakes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .snowflake {
+    position: absolute;
+    color: rgba(200,230,255,0.6);
+    font-size: 20px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(1120px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ──────────── CARD 2 — 연말 시즌 ──────────── */
+  .card2 {
+    background: linear-gradient(160deg, #0a0a1a 0%, #12062a 50%, #1a0a3d 100%);
+  }
+
+  .card2 .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+  .card2 .dc1 { width: 500px; height: 500px; background: #6a0dad; opacity: 0.45; top: -150px; right: -100px; }
+  .card2 .dc2 { width: 400px; height: 400px; background: #c0392b; opacity: 0.3; bottom: -100px; left: -80px; }
+  .card2 .dc3 { width: 300px; height: 300px; background: #f39c12; opacity: 0.2; bottom: 200px; right: 100px; }
+
+  .card2 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+    padding: 60px;
+    width: 100%;
+  }
+
+  .card2 .section-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #bb86fc;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card2 .heading {
+    text-align: center;
+    color: #fff;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .card2 .heading em {
+    font-style: normal;
+    background: linear-gradient(135deg, #f9a825, #ff6f00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card2 .reason-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .card2 .reason-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card2 .reason-icon {
+    font-size: 36px;
+  }
+
+  .card2 .reason-title {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .card2 .reason-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* ──────────── CARD 3 — 파티 유형 ──────────── */
+  .card3 {
+    background: linear-gradient(150deg, #030810 0%, #061225 50%, #0c1a35 100%);
+  }
+
+  .card3 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card3 .bg1 { width: 600px; height: 400px; background: #0d47a1; opacity: 0.5; top: -100px; left: -100px; }
+  .card3 .bg2 { width: 400px; height: 400px; background: #880e4f; opacity: 0.3; bottom: -100px; right: -50px; }
+
+  .card3 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 60px 70px;
+    width: 100%;
+  }
+
+  .card3 .top-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64b5f6;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card3 .title {
+    text-align: center;
+    color: #fff;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .card3 .title span {
+    color: #64b5f6;
+  }
+
+  .card3 .party-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .card3 .party-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 28px;
+  }
+
+  .card3 .party-emoji {
+    font-size: 32px;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .card3 .party-info {
+    flex: 1;
+  }
+
+  .card3 .party-name {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card3 .party-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .card3 .party-tag {
+    background: rgba(100,181,246,0.15);
+    border: 1px solid rgba(100,181,246,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: #64b5f6;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ──────────── CARD 4 — 연말 특별 혜택 ──────────── */
+  .card4 {
+    background: linear-gradient(160deg, #0a0510 0%, #15062a 50%, #200a3d 100%);
+  }
+
+  .card4 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card4 .bg1 { width: 550px; height: 550px; background: #7b1fa2; opacity: 0.5; top: -180px; right: -120px; }
+  .card4 .bg2 { width: 400px; height: 400px; background: #e91e63; opacity: 0.3; bottom: -100px; left: -80px; }
+  .card4 .bg3 { width: 300px; height: 300px; background: #ffd54f; opacity: 0.15; top: 300px; left: 300px; }
+
+  .card4 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 70px;
+    width: 100%;
+  }
+
+  .card4 .label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ce93d8;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card4 .main-heading {
+    text-align: center;
+    color: #fff;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .card4 .main-heading .accent {
+    background: linear-gradient(135deg, #ce93d8, #f48fb1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card4 .benefit-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .card4 .benefit-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 24px 32px;
+  }
+
+  .card4 .b-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7b1fa2, #e91e63);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .card4 .b-text {
+    flex: 1;
+  }
+
+  .card4 .b-title {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card4 .b-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .card4 .free-banner {
+    background: linear-gradient(135deg, rgba(206,147,216,0.15), rgba(244,143,177,0.15));
+    border: 1.5px solid rgba(206,147,216,0.4);
+    border-radius: 16px;
+    padding: 20px 40px;
+    text-align: center;
+    color: #f48fb1;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    width: 100%;
+  }
+
+  /* ──────────── CARD 5 — 지역별 파티 현황 ──────────── */
+  .card5 {
+    background: linear-gradient(145deg, #030a0f 0%, #071525 50%, #0d1f38 100%);
+  }
+
+  .card5 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card5 .bg1 { width: 500px; height: 500px; background: #1565c0; opacity: 0.45; top: -150px; left: -80px; }
+  .card5 .bg2 { width: 400px; height: 400px; background: #00897b; opacity: 0.3; bottom: -100px; right: -60px; }
+
+  .card5 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 60px 70px;
+    width: 100%;
+  }
+
+  .card5 .label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4fc3f7;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card5 .heading {
+    text-align: center;
+    color: #fff;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .card5 .heading .accent {
+    color: #4fc3f7;
+  }
+
+  .card5 .regions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .card5 .region-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card5 .region-card.featured {
+    grid-column: 1 / -1;
+    background: rgba(79,195,247,0.08);
+    border-color: rgba(79,195,247,0.2);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card5 .region-name {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .card5 .region-count {
+    color: #fff;
+    font-size: 36px;
+    font-weight: 900;
+  }
+
+  .card5 .region-count span {
+    color: #4fc3f7;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .card5 .region-featured-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card5 .region-feat-name {
+    color: #4fc3f7;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .card5 .region-feat-desc {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .card5 .region-feat-num {
+    color: #fff;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .card5 .region-feat-num span {
+    color: #4fc3f7;
+    font-size: 22px;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+
+  .card5 .bottom-note {
+    background: rgba(79,195,247,0.08);
+    border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 12px;
+    padding: 16px 32px;
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .card5 .bottom-note strong {
+    color: #4fc3f7;
+  }
+
+  /* ──────────── CARD 6 — CTA ──────────── */
+  .card6 {
+    background: linear-gradient(160deg, #030c20 0%, #071a3a 40%, #0d2550 70%, #09152e 100%);
+  }
+
+  .card6 .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .card6 .bg1 { width: 600px; height: 600px; background: #1565c0; opacity: 0.55; top: -200px; right: -100px; }
+  .card6 .bg2 { width: 400px; height: 400px; background: #c62828; opacity: 0.25; bottom: -100px; left: -80px; }
+  .card6 .bg3 { width: 350px; height: 350px; background: #f9a825; opacity: 0.15; bottom: 200px; right: 50px; }
+
+  .card6 .snowflakes6 {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .card6 .sf {
+    position: absolute;
+    color: rgba(200,230,255,0.4);
+    font-size: 24px;
+    animation: fall6 linear infinite;
+  }
+  @keyframes fall6 {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(1120px) rotate(540deg); opacity: 0; }
+  }
+
+  .card6 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+    padding: 60px 70px;
+  }
+
+  .card6 .dec-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #90caf9;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .card6 .cta-heading {
+    color: #fff;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .card6 .cta-heading .snow-text {
+    background: linear-gradient(135deg, #64b5f6, #e3f2fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card6 .sub-msg {
+    color: rgba(200,230,255,0.75);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .card6 .free-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 24px 48px;
+  }
+
+  .card6 .free-icon {
+    font-size: 44px;
+  }
+
+  .card6 .free-text {
+    text-align: left;
+  }
+
+  .card6 .free-main {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+
+  .card6 .free-main .zero {
+    color: #64b5f6;
+    font-size: 36px;
+  }
+
+  .card6 .free-sub {
+    color: rgba(200,230,255,0.6);
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .card6 .cta-btn {
+    background: linear-gradient(135deg, #1565c0, #42a5f5, #64b5f6);
+    border-radius: 60px;
+    padding: 24px 80px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    box-shadow: 0 12px 48px rgba(66,165,245,0.5), 0 4px 16px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card6 .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .card6 .cta-url {
+    color: rgba(200,230,255,0.5);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-top: -8px;
+  }
+
+  .card6 .host-cta {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 40px;
+    color: rgba(200,230,255,0.65);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .card6 .host-cta strong {
+    color: #fff;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- ───────── CARD 1 ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 1 / 6</div>
+  <div class="card card1">
+    <div class="stars"></div>
+    <div class="snow-glow sg1"></div>
+    <div class="snow-glow sg2"></div>
+    <div class="snow-glow sg3"></div>
+    <div class="snow-glow sg4"></div>
+
+    <!-- Snowflakes -->
+    <div class="snowflakes">
+      <div class="snowflake" style="left:5%;animation-duration:6s;animation-delay:0s;font-size:16px;">❄</div>
+      <div class="snowflake" style="left:15%;animation-duration:8s;animation-delay:1s;font-size:12px;">❅</div>
+      <div class="snowflake" style="left:25%;animation-duration:7s;animation-delay:0.5s;font-size:18px;">❆</div>
+      <div class="snowflake" style="left:40%;animation-duration:9s;animation-delay:2s;font-size:14px;">❄</div>
+      <div class="snowflake" style="left:55%;animation-duration:6.5s;animation-delay:1.5s;font-size:16px;">❅</div>
+      <div class="snowflake" style="left:65%;animation-duration:8.5s;animation-delay:3s;font-size:12px;">❆</div>
+      <div class="snowflake" style="left:75%;animation-duration:7.5s;animation-delay:0.8s;font-size:20px;">❄</div>
+      <div class="snowflake" style="left:85%;animation-duration:6s;animation-delay:2.5s;font-size:14px;">❅</div>
+      <div class="snowflake" style="left:92%;animation-duration:9.5s;animation-delay:1.2s;font-size:16px;">❆</div>
+    </div>
+
+    <div class="content">
+      <div class="season-badge">
+        <span class="snowflake-icon">❄</span>
+        2026 WINTER SEASON
+        <span class="snowflake-icon">❄</span>
+      </div>
+      <div class="main-title">
+        12월,<br><span class="highlight">연말 파티</span><br>시즌이다
+      </div>
+      <div class="sub-title">
+        올 한 해의 마지막을 특별하게<br>파티원과 함께라면 더욱 빛나는 연말
+      </div>
+      <div class="cta-pill">🎉 지금 바로 참가 — 여성 무료</div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ───────── CARD 2 ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 2 / 6</div>
+  <div class="card card2">
+    <div class="deco-circle dc1"></div>
+    <div class="deco-circle dc2"></div>
+    <div class="deco-circle dc3"></div>
+    <div class="content">
+      <div class="section-label">✦ Why December ✦</div>
+      <div class="heading">12월이 파티하기<br><em>최고인 이유 4</em></div>
+      <div class="reason-grid">
+        <div class="reason-item">
+          <div class="reason-icon">🥂</div>
+          <div class="reason-title">연말 분위기가<br>이미 파티</div>
+          <div class="reason-desc">거리마다 조명, 캐럴, 연말 감성이 가득 — 첫 만남도 자연스럽게 어색함이 사라져요</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🎄</div>
+          <div class="reason-title">크리스마스 &<br>연말 테마 파티</div>
+          <div class="reason-desc">시즌 한정 컨셉 파티가 가득 — 평소보다 훨씬 특별한 경험을 만들 수 있어요</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">❄️</div>
+          <div class="reason-title">올해 마지막<br>새 인연 만들기</div>
+          <div class="reason-desc">2026년이 가기 전, 소중한 인연을 만들어보는 특별한 기회</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🎁</div>
+          <div class="reason-title">선물 같은<br>여성 무료 혜택</div>
+          <div class="reason-desc">연말이라도 참가비 걱정 없이 — 여성은 언제나 0원, 파티원의 약속</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ───────── CARD 3 ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 3 / 6</div>
+  <div class="card card3">
+    <div class="bg-glow bg1"></div>
+    <div class="bg-glow bg2"></div>
+    <div class="content">
+      <div class="top-label">❄ 12월 추천 파티 유형 ❄</div>
+      <div class="title">이번 겨울엔<br><span>이 파티</span>로</div>
+      <div class="party-list">
+        <div class="party-item">
+          <div class="party-emoji">🎄</div>
+          <div class="party-info">
+            <div class="party-name">컨셉파티 — 크리스마스 에디션</div>
+            <div class="party-desc">산타·루돌프 코스튬, 시즌 한정 미션 & 선물 교환</div>
+          </div>
+          <div class="party-tag">🔥 인기</div>
+        </div>
+        <div class="party-item">
+          <div class="party-emoji">🍷</div>
+          <div class="party-info">
+            <div class="party-name">와인파티 — 겨울 셀렉션</div>
+            <div class="party-desc">따뜻한 뱅쇼부터 고급 와인까지, 겨울 감성 가득</div>
+          </div>
+          <div class="party-tag">❄ 시즌</div>
+        </div>
+        <div class="party-item">
+          <div class="party-emoji">🎊</div>
+          <div class="party-info">
+            <div class="party-name">도파민파티 — 연말 에너지</div>
+            <div class="party-desc">한 해를 마무리하는 에너지 넘치는 파티, 올해를 불태워요</div>
+          </div>
+          <div class="party-tag">⚡ 활기</div>
+        </div>
+        <div class="party-item">
+          <div class="party-emoji">✨</div>
+          <div class="party-info">
+            <div class="party-name">비주얼파티 — 겨울 드레스코드</div>
+            <div class="party-desc">화이트·실버·골드 드레스코드, 갤러리 같은 파티 공간</div>
+          </div>
+          <div class="party-tag">👑 프리미엄</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ───────── CARD 4 ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 4 / 6</div>
+  <div class="card card4">
+    <div class="bg-glow bg1"></div>
+    <div class="bg-glow bg2"></div>
+    <div class="bg-glow bg3"></div>
+    <div class="content">
+      <div class="label">✦ December Special ✦</div>
+      <div class="main-heading">파티원<br><span class="accent">12월 특별 혜택</span></div>
+      <div class="benefit-cards">
+        <div class="benefit-row">
+          <div class="b-num">1</div>
+          <div class="b-text">
+            <div class="b-title">연말 시즌 특별 파티 2배 증가</div>
+            <div class="b-desc">12월 한 달간 전국에서 평소보다 2배 많은 특별 파티 개최</div>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-num">2</div>
+          <div class="b-text">
+            <div class="b-title">60곳+ 검증 호스트 연말 에디션</div>
+            <div class="b-desc">서울·부산·대구 등 전국 프리미엄 공간에서 겨울 한정 메뉴 제공</div>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-num">3</div>
+          <div class="b-text">
+            <div class="b-title">크리스마스 위크 집중 파티</div>
+            <div class="b-desc">12/23~26 크리스마스 특별 파티 대거 개최 — 미리 신청하세요</div>
+          </div>
+        </div>
+      </div>
+      <div class="free-banner">
+        🎁 여성 참가비 0원 — 연말에도, 연초에도 변함없이
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ───────── CARD 5 ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 5 / 6</div>
+  <div class="card card5">
+    <div class="bg-glow bg1"></div>
+    <div class="bg-glow bg2"></div>
+    <div class="content">
+      <div class="label">❄ 전국 파티 현황 ❄</div>
+      <div class="heading">어디서나<br><span class="accent">파티원</span>이 함께해요</div>
+      <div class="regions">
+        <div class="region-card featured">
+          <div class="region-featured-left">
+            <div class="region-feat-name">전국 제휴 호스트</div>
+            <div class="region-feat-desc">검증된 주점·식당·파티 공간<br>서울 · 경기 · 인천 · 부산 · 대구 · 대전 · 광주</div>
+          </div>
+          <div class="region-feat-num">60<span>곳+</span></div>
+        </div>
+        <div class="region-card">
+          <div class="region-name">🗼 서울</div>
+          <div class="region-count">24<span> 곳+</span></div>
+        </div>
+        <div class="region-card">
+          <div class="region-name">🏙️ 경기·인천</div>
+          <div class="region-count">12<span> 곳+</span></div>
+        </div>
+        <div class="region-card">
+          <div class="region-name">🌊 부산</div>
+          <div class="region-count">10<span> 곳+</span></div>
+        </div>
+        <div class="region-card">
+          <div class="region-name">🏔️ 대구·기타</div>
+          <div class="region-count">14<span> 곳+</span></div>
+        </div>
+      </div>
+      <div class="bottom-note">
+        12월 연말 한정 <strong>신규 파티 공간 추가 예정</strong><br>
+        파티원 앱 알림을 켜두면 가장 먼저 알 수 있어요
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ───────── CARD 6 — CTA ───────── -->
+<div class="card-wrapper">
+  <div class="card-label">Card 6 / 6</div>
+  <div class="card card6">
+    <div class="bg-glow bg1"></div>
+    <div class="bg-glow bg2"></div>
+    <div class="bg-glow bg3"></div>
+
+    <div class="snowflakes6">
+      <div class="sf" style="left:8%;animation-duration:7s;animation-delay:0s;font-size:20px;">❄</div>
+      <div class="sf" style="left:20%;animation-duration:9s;animation-delay:1.5s;font-size:14px;">❅</div>
+      <div class="sf" style="left:35%;animation-duration:6s;animation-delay:0.8s;font-size:18px;">❆</div>
+      <div class="sf" style="left:50%;animation-duration:8s;animation-delay:2.2s;font-size:12px;">❄</div>
+      <div class="sf" style="left:62%;animation-duration:7.5s;animation-delay:0.3s;font-size:20px;">❅</div>
+      <div class="sf" style="left:78%;animation-duration:9.5s;animation-delay:1s;font-size:16px;">❆</div>
+      <div class="sf" style="left:90%;animation-duration:6.5s;animation-delay:3s;font-size:14px;">❄</div>
+    </div>
+
+    <div class="content">
+      <div class="dec-label">❄ 2026 WINTER PARTY ❄</div>
+      <div class="cta-heading">
+        올 겨울<br><span class="snow-text">가장 빛나는</span><br>연말을 보내세요
+      </div>
+      <div class="sub-msg">
+        파티원과 함께라면<br>특별한 만남이 기다리고 있어요
+      </div>
+      <div class="free-box">
+        <div class="free-icon">🎁</div>
+        <div class="free-text">
+          <div class="free-main">여성 참가비 <span class="zero">0</span>원</div>
+          <div class="free-sub">전국 60곳+ 검증 호스트 · 9개 파티 카테고리</div>
+        </div>
+      </div>
+      <div class="cta-btn">지금 파티 신청하기 →</div>
+      <div class="cta-url">party.it.kr</div>
+      <div class="host-cta">
+        공간 운영자라면? <strong>파티원 호스트로 등록</strong>하고<br>연말 성수기 빈 자리를 채워보세요 — party.it.kr
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
