@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파티원 FAQ — 궁금증 해소 | 2026-12-09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #07080f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 36px;
+    right: 46px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.35;
+    color: #fff;
+    z-index: 10;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 1 — 커버
+  ═══════════════════════════════════════ */
+  .card1 {
+    background: linear-gradient(135deg, #0a0a1a 0%, #130d2b 35%, #1f0a35 60%, #0d0618 100%);
+  }
+
+  .card1 .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+  .card1 .g1 { width: 700px; height: 700px; background: #7c3aed; opacity: 0.45; top: -200px; right: -150px; }
+  .card1 .g2 { width: 500px; height: 500px; background: #db2777; opacity: 0.35; bottom: -120px; left: -100px; }
+  .card1 .g3 { width: 350px; height: 350px; background: #2563eb; opacity: 0.3; top: 45%; left: 40%; transform: translate(-50%,-50%); }
+
+  .card1 .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 80px;
+    text-align: center;
+  }
+
+  .card1 .faq-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 10px 24px;
+    color: #c084fc;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 44px;
+  }
+
+  .card1 .question-marks {
+    position: absolute;
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(124,58,237,0.08);
+    line-height: 1;
+    user-select: none;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    letter-spacing: -20px;
+  }
+
+  .card1 h1 {
+    font-size: 72px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .card1 h1 span {
+    background: linear-gradient(90deg, #c084fc, #f472b6, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card1 .sub {
+    font-size: 26px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  .card1 .qs-preview {
+    display: flex;
+    gap: 16px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card1 .q-chip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 22px;
+    color: rgba(255,255,255,0.75);
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 2 — Q1: 진짜 무료예요?
+  ═══════════════════════════════════════ */
+  .card2 {
+    background: linear-gradient(160deg, #0f0f1f 0%, #1a0730 50%, #0a0a18 100%);
+  }
+
+  .card2 .accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #7c3aed, #db2777, #7c3aed);
+  }
+
+  .card2 .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: #7c3aed;
+    width: 500px; height: 500px;
+    opacity: 0.25;
+    top: -100px; right: -100px;
+  }
+
+  .card2 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 90px 90px 80px;
+  }
+
+  .card2 .q-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+
+  .card2 .q-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .card2 .q-text-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card2 .question {
+    font-size: 54px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.25;
+    margin-bottom: 60px;
+    letter-spacing: -0.02em;
+  }
+
+  .card2 .question .q-mark {
+    color: #c084fc;
+  }
+
+  .card2 .answer-box {
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(219,39,119,0.15));
+    border: 1px solid rgba(192,132,252,0.3);
+    border-radius: 24px;
+    padding: 50px 56px;
+    margin-bottom: 44px;
+  }
+
+  .card2 .answer-box .a-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #c084fc;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .card2 .answer-box .a-main {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .card2 .answer-box .a-main .highlight {
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card2 .answer-box .a-desc {
+    font-size: 22px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .card2 .detail-row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .card2 .detail-item {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .card2 .detail-item .di-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .card2 .detail-item .di-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .card2 .detail-item .di-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 3 — Q2: 혼자 가도 되나요?
+  ═══════════════════════════════════════ */
+  .card3 {
+    background: linear-gradient(160deg, #060a18 0%, #0a1428 55%, #060c1a 100%);
+  }
+
+  .card3 .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: #2563eb;
+    width: 550px; height: 550px;
+    opacity: 0.2;
+    bottom: -100px; left: -100px;
+  }
+
+  .card3 .accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #2563eb);
+  }
+
+  .card3 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 90px 90px 80px;
+  }
+
+  .card3 .q-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+
+  .card3 .q-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .card3 .q-text-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card3 .question {
+    font-size: 54px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.25;
+    margin-bottom: 60px;
+    letter-spacing: -0.02em;
+  }
+
+  .card3 .answer-box {
+    background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.15));
+    border: 1px solid rgba(99,152,255,0.3);
+    border-radius: 24px;
+    padding: 50px 56px;
+    margin-bottom: 36px;
+    flex: 1;
+  }
+
+  .card3 .a-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #60a5fa;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .card3 .a-main {
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .card3 .a-main .highlight {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card3 .points {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card3 .point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .card3 .point-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    flex-shrink: 0;
+    margin-top: 11px;
+  }
+
+  .card3 .point-text {
+    font-size: 22px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 4 — Q3: 안전한가요?
+  ═══════════════════════════════════════ */
+  .card4 {
+    background: linear-gradient(160deg, #060f0a 0%, #071a0e 55%, #060a0d 100%);
+  }
+
+  .card4 .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: #16a34a;
+    width: 500px; height: 500px;
+    opacity: 0.22;
+    top: -80px; right: -80px;
+  }
+
+  .card4 .accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #16a34a, #0ea5e9, #16a34a);
+  }
+
+  .card4 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 90px 90px 80px;
+  }
+
+  .card4 .q-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+
+  .card4 .q-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16a34a, #0ea5e9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .card4 .q-text-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card4 .question {
+    font-size: 54px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.25;
+    margin-bottom: 52px;
+    letter-spacing: -0.02em;
+  }
+
+  .card4 .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .card4 .safety-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card4 .si-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(22,163,74,0.15);
+    border: 1px solid rgba(34,197,94,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+
+  .card4 .si-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #4ade80;
+    line-height: 1.3;
+  }
+
+  .card4 .si-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 5 — Q4: 어떤 사람들이 오나요?
+  ═══════════════════════════════════════ */
+  .card5 {
+    background: linear-gradient(160deg, #0f0810 0%, #1a0820 55%, #0a060f 100%);
+  }
+
+  .card5 .glow1 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: #db2777;
+    width: 450px; height: 450px;
+    opacity: 0.2;
+    bottom: -80px; right: -80px;
+  }
+
+  .card5 .glow2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    background: #7c3aed;
+    width: 350px; height: 350px;
+    opacity: 0.18;
+    top: 100px; left: 50px;
+  }
+
+  .card5 .accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #db2777, #7c3aed, #db2777);
+  }
+
+  .card5 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 90px 90px 80px;
+  }
+
+  .card5 .q-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+
+  .card5 .q-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #db2777, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .card5 .q-text-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card5 .question {
+    font-size: 52px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.25;
+    margin-bottom: 52px;
+    letter-spacing: -0.02em;
+  }
+
+  .card5 .stat-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .card5 .stat-box {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(219,39,119,0.15), rgba(124,58,237,0.1));
+    border: 1px solid rgba(244,114,182,0.25);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .card5 .stat-num {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #f472b6, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .card5 .stat-label {
+    font-size: 17px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+
+  .card5 .category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .card5 .cat-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* ═══════════════════════════════════════
+     CARD 6 — CTA
+  ═══════════════════════════════════════ */
+  .card6 {
+    background: linear-gradient(135deg, #0a0a1a 0%, #130d2b 40%, #200a38 70%, #0d0618 100%);
+  }
+
+  .card6 .g1 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    background: #7c3aed;
+    width: 650px; height: 650px;
+    opacity: 0.4;
+    top: -180px; right: -130px;
+  }
+  .card6 .g2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    background: #db2777;
+    width: 500px; height: 500px;
+    opacity: 0.3;
+    bottom: -130px; left: -100px;
+  }
+
+  .card6 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+    text-align: center;
+  }
+
+  .card6 .cta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 10px 24px;
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 44px;
+  }
+
+  .card6 h2 {
+    font-size: 66px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .card6 h2 .gradient-text {
+    background: linear-gradient(90deg, #c084fc, #f472b6, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card6 .sub-msg {
+    font-size: 24px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    line-height: 1.65;
+    max-width: 620px;
+    margin-bottom: 64px;
+  }
+
+  .card6 .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    border-radius: 20px;
+    padding: 28px 72px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    box-shadow: 0 20px 60px rgba(124,58,237,0.4);
+  }
+
+  .card6 .cta-url {
+    font-size: 20px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .card6 .free-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(220,38,38,0.15);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: #fca5a5;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 28px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     CARD 1 — 커버
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 1 / 6</span>
+  <div class="card card1">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="question-marks">? ? ?</div>
+    <div class="content">
+      <div class="faq-badge">❓ FAQ</div>
+      <h1>파티원,<br><span>궁금한 거</span><br>다 알려드려요</h1>
+      <p class="sub">처음이라 망설여지는 분들을 위해<br>자주 묻는 질문을 모았어요</p>
+      <div class="qs-preview">
+        <div class="q-chip">진짜 무료예요?</div>
+        <div class="q-chip">혼자 가도 되나요?</div>
+        <div class="q-chip">안전한가요?</div>
+        <div class="q-chip">어떤 사람들이 와요?</div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CARD 2 — Q1: 진짜 무료예요?
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 2 / 6</span>
+  <div class="card card2">
+    <div class="accent-line"></div>
+    <div class="glow"></div>
+    <div class="content">
+      <div class="q-label">
+        <div class="q-num">Q1</div>
+        <span class="q-text-label">Question 01</span>
+      </div>
+      <div class="question">
+        "여성 참가비가<br>진짜 0원이에요<span class="q-mark">?</span>"
+      </div>
+      <div class="answer-box">
+        <div class="a-label">A. 네, 사실이에요!</div>
+        <div class="a-main">
+          <span class="highlight">여성 참가비 0원</span><br>
+          진짜입니다 ✅
+        </div>
+        <div class="a-desc">
+          파티원은 여성 참가자에게 참가비를 받지 않아요.<br>
+          호스트(주점·공간 운영자)가 인원 충원을 위해<br>
+          플랫폼을 이용하는 구조이기 때문입니다.
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-item">
+          <div class="di-icon">👩</div>
+          <div class="di-title">여성 참가비</div>
+          <div class="di-value" style="color:#c084fc;">₩0</div>
+        </div>
+        <div class="detail-item">
+          <div class="di-icon">🏠</div>
+          <div class="di-title">제휴 호스트</div>
+          <div class="di-value" style="color:#f472b6;">60곳+</div>
+        </div>
+        <div class="detail-item">
+          <div class="di-icon">📍</div>
+          <div class="di-title">서비스 지역</div>
+          <div class="di-value" style="color:#818cf8;">전국</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CARD 3 — Q2: 혼자 가도 되나요?
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 3 / 6</span>
+  <div class="card card3">
+    <div class="accent-line"></div>
+    <div class="glow"></div>
+    <div class="content">
+      <div class="q-label">
+        <div class="q-num">Q2</div>
+        <span class="q-text-label">Question 02</span>
+      </div>
+      <div class="question">
+        "친구 없이<br>혼자 가도 돼요<span style="color:#60a5fa;">?</span>"
+      </div>
+      <div class="answer-box">
+        <div class="a-label">A. 당연하죠!</div>
+        <div class="a-main">
+          <span class="highlight">혼자 가도 완전 OK</span><br>
+          오히려 더 좋아요 👍
+        </div>
+        <div class="points">
+          <div class="point">
+            <div class="point-dot"></div>
+            <div class="point-text">참가자 대부분이 혼자 또는 처음 만나는 사람들끼리 와요</div>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <div class="point-text">파티 형식 자체가 자연스럽게 대화할 수 있도록 설계되어 있어요</div>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <div class="point-text">내향인 파티, 소개팅(로테이션) 등 혼자여도 편한 카테고리 다수</div>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <div class="point-text">처음 가시는 분들도 금방 녹아드는 편안한 분위기예요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CARD 4 — Q3: 안전한가요?
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 4 / 6</span>
+  <div class="card card4">
+    <div class="accent-line"></div>
+    <div class="glow"></div>
+    <div class="content">
+      <div class="q-label">
+        <div class="q-num">Q3</div>
+        <span class="q-text-label">Question 03</span>
+      </div>
+      <div class="question">
+        "파티원 이용이<br>안전한가요<span style="color:#4ade80;">?</span>"
+      </div>
+      <div class="safety-grid">
+        <div class="safety-item">
+          <div class="si-icon">🏆</div>
+          <div class="si-title">검증된 호스트</div>
+          <div class="si-desc">전국 60곳+ 호스트를<br>파티원이 직접 검수·승인합니다</div>
+        </div>
+        <div class="safety-item">
+          <div class="si-icon">📋</div>
+          <div class="si-title">사전 정보 공개</div>
+          <div class="si-desc">장소·시간·참가 연령대·<br>2차 여부를 미리 확인 가능</div>
+        </div>
+        <div class="safety-item">
+          <div class="si-icon">🔒</div>
+          <div class="si-title">실명 운영</div>
+          <div class="si-desc">호스트 사업자 정보가<br>공개된 검증 공간만 등록</div>
+        </div>
+        <div class="safety-item">
+          <div class="si-icon">🛡️</div>
+          <div class="si-title">여성 안심 정책</div>
+          <div class="si-desc">여성 참가자 보호를 위한<br>운영 가이드라인 적용</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CARD 5 — Q4: 어떤 사람들이 오나요?
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 5 / 6</span>
+  <div class="card card5">
+    <div class="accent-line"></div>
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+    <div class="content">
+      <div class="q-label">
+        <div class="q-num">Q4</div>
+        <span class="q-text-label">Question 04</span>
+      </div>
+      <div class="question">
+        "어떤 사람들이<br>파티에 오나요<span style="color:#f472b6;">?</span>"
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">20~30대</div>
+          <div class="stat-label">주요 연령대</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9가지</div>
+          <div class="stat-label">파티 카테고리</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">전국</div>
+          <div class="stat-label">서비스 지역</div>
+        </div>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <div style="font-size: 20px; color: rgba(255,255,255,0.5); font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; text-transform: uppercase;">파티 카테고리</div>
+      </div>
+      <div class="category-tags">
+        <div class="cat-tag">✨ 비주얼파티</div>
+        <div class="cat-tag">🎭 컨셉파티</div>
+        <div class="cat-tag">🍶 혼술바</div>
+        <div class="cat-tag">🍱 포틀럭</div>
+        <div class="cat-tag">⚡ 도파민파티</div>
+        <div class="cat-tag">💝 소개팅</div>
+        <div class="cat-tag">🌙 내향인파티</div>
+        <div class="cat-tag">🍷 와인파티</div>
+        <div class="cat-tag">🍺 소맥파티</div>
+      </div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CARD 6 — CTA
+══════════════════════════════════ -->
+<div class="card-wrapper">
+  <span class="card-label">Card 6 / 6</span>
+  <div class="card card6">
+    <div class="g1"></div>
+    <div class="g2"></div>
+    <div class="content">
+      <div class="cta-eyebrow">🎉 지금 바로 시작해요</div>
+      <h2>
+        궁금증 해소 완료!<br>
+        이제 <span class="gradient-text">직접 경험</span>해 봐요
+      </h2>
+      <p class="sub-msg">
+        여성 참가비 0원 · 혼자 가도 OK<br>
+        전국 60곳+ 검증된 호스트와 함께<br>
+        특별한 만남을 만들어보세요
+      </p>
+      <div class="cta-btn">지금 파티 보러 가기</div>
+      <div class="cta-url">party.it.kr</div>
+      <div class="free-badge">👩 여성 참가비 0원 — 무료로 참가하세요</div>
+    </div>
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
