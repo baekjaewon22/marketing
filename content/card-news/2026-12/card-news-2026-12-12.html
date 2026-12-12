@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>겨울 파티 시즌 | 2026-12-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #060b18;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #445;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 36px;
+    right: 44px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.3;
+    color: #fff;
+    z-index: 10;
+  }
+
+  /* ── SNOWFLAKES SHARED ── */
+  .snow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .flake {
+    position: absolute;
+    color: rgba(255,255,255,0.55);
+    font-size: 18px;
+    animation: snowfall linear infinite;
+    user-select: none;
+  }
+  @keyframes snowfall {
+    0%   { transform: translateY(-30px) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(1120px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── CARD 1: Cover ── */
+  .c1 {
+    background: linear-gradient(160deg, #03091f 0%, #0d1f4a 45%, #1a0638 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .c1-glow {
+    position: absolute;
+    width: 720px; height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(100,170,255,0.18) 0%, rgba(180,80,255,0.12) 50%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .c1-ornament {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 40px;
+  }
+  .c1-ornament svg {
+    width: 120px; height: 120px;
+    filter: drop-shadow(0 0 24px rgba(255,200,80,0.6));
+  }
+
+  .c1-tag {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, rgba(255,200,80,0.18), rgba(255,120,80,0.12));
+    border: 1px solid rgba(255,200,80,0.35);
+    color: #ffd060;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    padding: 10px 32px;
+    border-radius: 40px;
+    margin-bottom: 32px;
+  }
+
+  .c1-headline {
+    position: relative;
+    z-index: 2;
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .c1-headline .hl {
+    background: linear-gradient(90deg, #60b8ff, #c06bff, #ff6b8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c1-sub {
+    position: relative;
+    z-index: 2;
+    font-size: 26px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin-top: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .c1-badge {
+    position: relative;
+    z-index: 2;
+    margin-top: 56px;
+    display: flex;
+    gap: 20px;
+  }
+  .c1-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.8);
+    font-size: 18px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 30px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CARD 2: 연말 시즌 소개 ── */
+  .c2 {
+    background: linear-gradient(145deg, #0a1830 0%, #142850 50%, #0a1020 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 90px;
+  }
+
+  .c2-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .c2-line {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, #60b8ff, #c06bff);
+    border-radius: 2px;
+  }
+  .c2-eyebrow span {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #60b8ff;
+  }
+
+  .c2-title {
+    font-size: 62px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+  .c2-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, #ffd060, #ff9f40);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c2-desc {
+    font-size: 24px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    margin-bottom: 60px;
+  }
+
+  .c2-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .c2-stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .c2-stat .num {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #60b8ff, #c06bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .c2-stat .lbl {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+
+  /* ── CARD 3: 겨울 파티 카테고리 ── */
+  .c3 {
+    background: linear-gradient(160deg, #100624 0%, #1e0a3c 50%, #0c1830 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 80px;
+  }
+
+  .c3-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+  .c3-header .tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #c06bff22, #60b8ff22);
+    border: 1px solid rgba(192,107,255,0.4);
+    color: #c06bff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 8px 28px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+  .c3-header h2 {
+    font-size: 54px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .c3-header h2 .hl {
+    background: linear-gradient(90deg, #c06bff, #ff6b8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c3-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .c3-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.2s;
+  }
+  .c3-icon {
+    font-size: 38px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .c3-info {}
+  .c3-info .name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .c3-info .desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── CARD 4: 연말 파티 혜택 ── */
+  .c4 {
+    background: linear-gradient(145deg, #0f0320 0%, #1a0538 50%, #071020 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px;
+  }
+
+  .c4-crown {
+    font-size: 80px;
+    margin-bottom: 32px;
+    filter: drop-shadow(0 0 20px rgba(255,200,80,0.5));
+  }
+
+  .c4-title {
+    font-size: 60px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .c4-title .hl {
+    background: linear-gradient(90deg, #ffd060, #ff9f40);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c4-sub {
+    font-size: 24px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 60px;
+    line-height: 1.6;
+  }
+
+  .c4-benefits {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .c4-benefit {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 28px 36px;
+    gap: 24px;
+    text-align: left;
+  }
+  .c4-benefit .ico {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+  .c4-benefit .txt .ttl {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .c4-benefit .txt .stl {
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+  }
+  .c4-benefit .badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #ffd060, #ff9f40);
+    color: #1a0a00;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CARD 5: 겨울 특별 메시지 ── */
+  .c5 {
+    background: linear-gradient(160deg, #030e1f 0%, #091830 40%, #100624 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 80px 0;
+    position: relative;
+  }
+
+  .c5-visual {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #0d2a50 0%, #1a3a70 40%, transparent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c5-emoji-stack {
+    display: flex;
+    gap: 20px;
+    font-size: 90px;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+  }
+
+  .c5-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 80px;
+  }
+
+  .c5-quote {
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .c5-quote .hl {
+    background: linear-gradient(90deg, #60b8ff, #c06bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c5-desc {
+    font-size: 22px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  .c5-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .c5-tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+    font-size: 18px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 30px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CARD 6: CTA ── */
+  .c6 {
+    background: linear-gradient(145deg, #07010f 0%, #0e0220 50%, #030a1a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px;
+  }
+
+  .c6-glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,184,255,0.12) 0%, rgba(192,107,255,0.1) 40%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .c6-logo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .c6-logo-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #60b8ff, #c06bff);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .c6-logo-text {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+
+  .c6-title {
+    position: relative;
+    z-index: 2;
+    font-size: 60px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .c6-title .hl {
+    background: linear-gradient(90deg, #60b8ff, #c06bff, #ff6b8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c6-sub {
+    position: relative;
+    z-index: 2;
+    font-size: 24px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 56px;
+    line-height: 1.6;
+  }
+
+  .c6-free {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ffd06022, #ff9f4022);
+    border: 2px solid rgba(255,208,96,0.5);
+    padding: 16px 48px;
+    border-radius: 50px;
+    margin-bottom: 48px;
+  }
+  .c6-free .star { font-size: 24px; }
+  .c6-free .txt {
+    font-size: 26px;
+    font-weight: 900;
+    color: #ffd060;
+    letter-spacing: 0.04em;
+  }
+
+  .c6-url {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .c6-url .label {
+    font-size: 18px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .c6-url .link {
+    font-size: 44px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #60b8ff, #c06bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.04em;
+  }
+
+  .c6-hosts {
+    position: relative;
+    z-index: 2;
+    margin-top: 48px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ CARD 1: COVER ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 1 / 6</div>
+  <div class="card c1">
+    <div class="c1-glow"></div>
+
+    <!-- snowflakes -->
+    <div class="snow">
+      <span class="flake" style="left:8%;  animation-duration:6s;  animation-delay:0s;    font-size:22px;">❄</span>
+      <span class="flake" style="left:18%; animation-duration:8s;  animation-delay:1.2s;  font-size:14px;">❅</span>
+      <span class="flake" style="left:30%; animation-duration:7s;  animation-delay:0.5s;  font-size:18px;">❄</span>
+      <span class="flake" style="left:46%; animation-duration:9s;  animation-delay:2s;    font-size:12px;">✦</span>
+      <span class="flake" style="left:58%; animation-duration:6.5s;animation-delay:0.8s;  font-size:20px;">❅</span>
+      <span class="flake" style="left:70%; animation-duration:7.5s;animation-delay:1.5s;  font-size:16px;">❄</span>
+      <span class="flake" style="left:82%; animation-duration:8.5s;animation-delay:0.3s;  font-size:24px;">❅</span>
+      <span class="flake" style="left:92%; animation-duration:6s;  animation-delay:2.5s;  font-size:14px;">✦</span>
+      <span class="flake" style="left:24%; animation-duration:9.5s;animation-delay:3s;    font-size:10px;">❄</span>
+      <span class="flake" style="left:66%; animation-duration:7s;  animation-delay:1s;    font-size:16px;">❅</span>
+    </div>
+
+    <div class="c1-ornament">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Christmas ornament shape -->
+        <circle cx="60" cy="70" r="44" fill="url(#ornGrad)" opacity="0.95"/>
+        <rect x="52" y="22" width="16" height="12" rx="4" fill="#ffd060"/>
+        <line x1="60" y1="22" x2="60" y2="10" stroke="#ffd060" stroke-width="4" stroke-linecap="round"/>
+        <!-- shine -->
+        <ellipse cx="45" cy="52" rx="8" ry="12" fill="rgba(255,255,255,0.25)" transform="rotate(-20 45 52)"/>
+        <defs>
+          <radialGradient id="ornGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#c06bff"/>
+            <stop offset="60%" stop-color="#7030d0"/>
+            <stop offset="100%" stop-color="#3a0890"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="c1-tag">❄ 2026 WINTER SEASON ❄</div>
+
+    <h1 class="c1-headline">
+      올 겨울,<br>
+      <span class="hl">혼자 있지 마세요</span>
+    </h1>
+    <p class="c1-sub">크리스마스·연말 파티 — 지금 무료로 참가하세요</p>
+
+    <div class="c1-badge">
+      <div class="c1-pill">🎄 크리스마스 파티</div>
+      <div class="c1-pill">🥂 연말 소셜링</div>
+      <div class="c1-pill">❄ 겨울 특별 이벤트</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 2: 연말 시즌 소개 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 2 / 6</div>
+  <div class="card c2">
+    <div class="snow">
+      <span class="flake" style="left:5%;  animation-duration:7s;  animation-delay:0.5s; font-size:14px; opacity:0.4;">❄</span>
+      <span class="flake" style="left:88%; animation-duration:9s;  animation-delay:1.8s; font-size:16px; opacity:0.3;">❅</span>
+      <span class="flake" style="left:50%; animation-duration:8s;  animation-delay:0s;   font-size:12px; opacity:0.3;">✦</span>
+    </div>
+
+    <div class="c2-eyebrow">
+      <div class="c2-line"></div>
+      <span>WINTER SEASON</span>
+    </div>
+
+    <h2 class="c2-title">
+      12월은 특별한<br>
+      사람을 만나는<br>
+      <em>최고의 시즌</em>
+    </h2>
+
+    <p class="c2-desc">
+      크리스마스와 연말, 혼자 보내기엔 너무 아쉬운 계절이에요.<br>
+      파티원에서 새로운 인연과 함께 겨울을 특별하게 만들어보세요.
+    </p>
+
+    <div class="c2-stats">
+      <div class="c2-stat">
+        <span class="num">60+</span>
+        <span class="lbl">전국 검증 호스트</span>
+      </div>
+      <div class="c2-stat">
+        <span class="num">0원</span>
+        <span class="lbl">여성 참가비</span>
+      </div>
+      <div class="c2-stat">
+        <span class="num">9개</span>
+        <span class="lbl">파티 카테고리</span>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 3: 겨울 파티 카테고리 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 3 / 6</div>
+  <div class="card c3">
+    <div class="snow">
+      <span class="flake" style="left:12%; animation-duration:8s;  animation-delay:1s;   font-size:12px; opacity:0.3;">❄</span>
+      <span class="flake" style="left:75%; animation-duration:7s;  animation-delay:0.4s; font-size:14px; opacity:0.3;">❅</span>
+    </div>
+
+    <div class="c3-header">
+      <div class="tag">🎉 겨울 추천 파티</div>
+      <h2>이런 파티 어때요?<br><span class="hl">겨울 감성 가득</span></h2>
+    </div>
+
+    <div class="c3-grid">
+      <div class="c3-item">
+        <div class="c3-icon">🍷</div>
+        <div class="c3-info">
+          <div class="name">와인파티</div>
+          <div class="desc">크리스마스 분위기에 딱!<br>고급스러운 와인 소셜링</div>
+        </div>
+      </div>
+      <div class="c3-item">
+        <div class="c3-icon">🎄</div>
+        <div class="c3-info">
+          <div class="name">컨셉파티</div>
+          <div class="desc">크리스마스 드레스코드로<br>특별한 겨울 파티</div>
+        </div>
+      </div>
+      <div class="c3-item">
+        <div class="c3-icon">🫙</div>
+        <div class="c3-info">
+          <div class="name">포틀럭파티</div>
+          <div class="desc">각자 음식 가져오는<br>따뜻한 겨울 홈파티 감성</div>
+        </div>
+      </div>
+      <div class="c3-item">
+        <div class="c3-icon">💫</div>
+        <div class="c3-info">
+          <div class="name">도파민파티</div>
+          <div class="desc">연말 에너지 폭발!<br>신나는 액티비티 파티</div>
+        </div>
+      </div>
+      <div class="c3-item">
+        <div class="c3-icon">💌</div>
+        <div class="c3-info">
+          <div class="name">소개팅(로테이션)</div>
+          <div class="desc">연말에 새로운 인연<br>만들어보는 건 어때요?</div>
+        </div>
+      </div>
+      <div class="c3-item">
+        <div class="c3-icon">🌙</div>
+        <div class="c3-info">
+          <div class="name">내향인파티</div>
+          <div class="desc">부담 없이 조용히<br>겨울 감성 나누기</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 4: 연말 파티 혜택 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 4 / 6</div>
+  <div class="card c4">
+    <div class="snow">
+      <span class="flake" style="left:7%;  animation-duration:8.5s;animation-delay:0.7s; font-size:16px; opacity:0.3;">❅</span>
+      <span class="flake" style="left:90%; animation-duration:7s;  animation-delay:2s;   font-size:12px; opacity:0.3;">❄</span>
+      <span class="flake" style="left:40%; animation-duration:9s;  animation-delay:1.3s; font-size:10px; opacity:0.3;">✦</span>
+    </div>
+
+    <div class="c4-crown">🎁</div>
+
+    <h2 class="c4-title">
+      연말 파티원<br>
+      <span class="hl">특별 혜택</span>
+    </h2>
+    <p class="c4-sub">
+      이번 겨울, 더 특별하게 즐기는 방법
+    </p>
+
+    <div class="c4-benefits">
+      <div class="c4-benefit">
+        <div class="ico">💃</div>
+        <div class="txt">
+          <div class="ttl">여성 참가비 완전 무료</div>
+          <div class="stl">숨겨진 비용 없이 처음부터 끝까지 0원</div>
+        </div>
+        <div class="badge">FREE</div>
+      </div>
+      <div class="c4-benefit">
+        <div class="ico">🛡️</div>
+        <div class="txt">
+          <div class="ttl">검증된 안전한 호스트</div>
+          <div class="stl">파티원이 직접 검수한 전국 60곳+ 공간</div>
+        </div>
+        <div class="badge">SAFE</div>
+      </div>
+      <div class="c4-benefit">
+        <div class="ico">🎯</div>
+        <div class="txt">
+          <div class="ttl">취향별 파티 매칭</div>
+          <div class="stl">9가지 카테고리로 내 스타일에 딱 맞게</div>
+        </div>
+        <div class="badge">MATCH</div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 5: 겨울 감성 메시지 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 5 / 6</div>
+  <div class="card c5">
+    <div class="snow">
+      <span class="flake" style="left:15%; animation-duration:7s;  animation-delay:0.3s; font-size:18px; opacity:0.4;">❅</span>
+      <span class="flake" style="left:35%; animation-duration:9s;  animation-delay:1.5s; font-size:14px; opacity:0.3;">❄</span>
+      <span class="flake" style="left:60%; animation-duration:8s;  animation-delay:0.8s; font-size:20px; opacity:0.35;">✦</span>
+      <span class="flake" style="left:80%; animation-duration:6.5s;animation-delay:2.2s; font-size:12px; opacity:0.3;">❅</span>
+    </div>
+
+    <div class="c5-visual">
+      <div class="c5-emoji-stack">
+        <span>🎄</span>
+        <span>🥂</span>
+        <span>✨</span>
+      </div>
+    </div>
+
+    <div class="c5-content">
+      <h2 class="c5-quote">
+        올 겨울은<br>
+        <span class="hl">혼자가 아닌<br>함께</span>이고 싶잖아요
+      </h2>
+      <p class="c5-desc">
+        크리스마스 이브, 연말 카운트다운...<br>
+        특별한 순간엔 특별한 사람들이 필요해요.<br>
+        파티원에서 먼저 손을 내밀어보세요.
+      </p>
+      <div class="c5-tags">
+        <span class="c5-tag">#겨울파티</span>
+        <span class="c5-tag">#크리스마스소셜링</span>
+        <span class="c5-tag">#연말파티</span>
+        <span class="c5-tag">#새로운인연</span>
+        <span class="c5-tag">#여성무료</span>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ CARD 6: CTA ══ -->
+<div class="card-wrapper">
+  <div class="card-label">CARD 6 / 6</div>
+  <div class="card c6">
+    <div class="c6-glow"></div>
+
+    <div class="snow">
+      <span class="flake" style="left:5%;  animation-duration:7s;  animation-delay:0s;   font-size:16px; opacity:0.4;">❅</span>
+      <span class="flake" style="left:20%; animation-duration:9s;  animation-delay:1.5s; font-size:12px; opacity:0.3;">❄</span>
+      <span class="flake" style="left:40%; animation-duration:8s;  animation-delay:0.7s; font-size:18px; opacity:0.35;">✦</span>
+      <span class="flake" style="left:62%; animation-duration:6.5s;animation-delay:2s;   font-size:14px; opacity:0.3;">❅</span>
+      <span class="flake" style="left:78%; animation-duration:8.5s;animation-delay:0.4s; font-size:20px; opacity:0.3;">❄</span>
+      <span class="flake" style="left:92%; animation-duration:7.5s;animation-delay:1.2s; font-size:10px; opacity:0.4;">✦</span>
+    </div>
+
+    <div class="c6-logo">
+      <div class="c6-logo-icon">🎉</div>
+      <div class="c6-logo-text">파티원</div>
+    </div>
+
+    <h2 class="c6-title">
+      이번 겨울,<br>
+      <span class="hl">특별한 만남</span>을<br>
+      시작하세요
+    </h2>
+
+    <p class="c6-sub">
+      크리스마스부터 연말까지<br>
+      파티원과 함께라면 혼자가 아니에요
+    </p>
+
+    <div class="c6-free">
+      <span class="star">⭐</span>
+      <span class="txt">여성 참가비 0원 · 무료 참가</span>
+      <span class="star">⭐</span>
+    </div>
+
+    <div class="c6-url">
+      <span class="label">지금 바로 신청하세요</span>
+      <span class="link">party.it.kr</span>
+    </div>
+
+    <div class="c6-hosts">전국 60곳+ 검증된 호스트 · 9개 파티 카테고리</div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
