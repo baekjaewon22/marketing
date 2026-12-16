@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파티원 카드뉴스 — FAQ 진입장벽 해소 | 2026-12-16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0a0a0f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 48px 20px;
+  }
+
+  .card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-label {
+    color: #666;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ── 워터마크 ── */
+  .watermark {
+    position: absolute;
+    bottom: 36px;
+    right: 48px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+    z-index: 10;
+  }
+
+  /* ══════════════════════════════
+     카드 1 — 타이틀
+  ══════════════════════════════ */
+  .c1 {
+    background: linear-gradient(145deg, #1a0533 0%, #2d1052 40%, #0f1a40 100%);
+  }
+  .c1 .watermark { color: #c084fc; }
+
+  .c1-deco-ring {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 2px solid rgba(192, 132, 252, 0.15);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .c1-deco-ring2 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(192, 132, 252, 0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .c1-badge {
+    background: rgba(192, 132, 252, 0.15);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    color: #c084fc;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 12px 32px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    margin-bottom: 44px;
+    z-index: 2;
+  }
+
+  .c1-title {
+    font-size: 90px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    z-index: 2;
+    margin-bottom: 28px;
+  }
+
+  .c1-title span {
+    color: #c084fc;
+  }
+
+  .c1-sub {
+    font-size: 36px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    z-index: 2;
+    line-height: 1.6;
+  }
+
+  .c1-questions {
+    display: flex;
+    gap: 20px;
+    margin-top: 56px;
+    z-index: 2;
+  }
+
+  .c1-q-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 26px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 100px;
+  }
+
+  /* ══════════════════════════════
+     카드 2 — Q1: 진짜 무료예요?
+  ══════════════════════════════ */
+  .c2 {
+    background: linear-gradient(160deg, #fff9f0 0%, #fff3e0 50%, #fce4b0 100%);
+    align-items: flex-start;
+    padding: 80px 90px;
+    justify-content: flex-start;
+    padding-top: 100px;
+  }
+
+  .qa-num {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f97316;
+    margin-bottom: 28px;
+    opacity: 0.8;
+  }
+
+  .qa-q {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 52px;
+  }
+
+  .qa-q-bubble {
+    background: #f97316;
+    color: white;
+    font-size: 30px;
+    font-weight: 900;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .qa-q-text {
+    font-size: 56px;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+
+  .qa-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #f97316, #fbbf24);
+    border-radius: 2px;
+    margin-bottom: 52px;
+  }
+
+  .qa-a-wrap {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .qa-a-bubble {
+    background: #1e40af;
+    color: white;
+    font-size: 30px;
+    font-weight: 900;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .qa-a-text {
+    font-size: 38px;
+    color: #333;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .qa-a-text strong {
+    color: #1e40af;
+    font-weight: 900;
+  }
+
+  .qa-a-text em {
+    color: #f97316;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .qa-highlight-box {
+    margin-top: 56px;
+    background: linear-gradient(90deg, #f97316, #fbbf24);
+    border-radius: 20px;
+    padding: 32px 44px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .qa-highlight-box .icon { font-size: 44px; }
+
+  .qa-highlight-box .text {
+    font-size: 38px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.4;
+  }
+
+  .c2 .watermark { color: #f97316; }
+
+  /* ══════════════════════════════
+     카드 3 — Q2: 혼자 가도 돼요?
+  ══════════════════════════════ */
+  .c3 {
+    background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+    align-items: flex-start;
+    padding: 80px 90px;
+    justify-content: flex-start;
+    padding-top: 100px;
+  }
+
+  .c3 .qa-q-bubble { background: #0284c7; }
+  .c3 .qa-divider { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+  .c3 .qa-a-bubble { background: #7c3aed; }
+  .c3 .qa-a-text strong { color: #7c3aed; }
+  .c3 .qa-a-text em { color: #0284c7; }
+  .c3 .qa-num { color: #0284c7; }
+
+  .c3 .qa-highlight-box {
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+  }
+
+  .c3-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  .c3-stat-item {
+    flex: 1;
+    background: rgba(2, 132, 199, 0.1);
+    border: 1px solid rgba(2, 132, 199, 0.3);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .c3-stat-num {
+    font-size: 52px;
+    font-weight: 900;
+    color: #0284c7;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .c3-stat-label {
+    font-size: 26px;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .c3 .watermark { color: #0284c7; }
+
+  /* ══════════════════════════════
+     카드 4 — Q3: 안전한가요?
+  ══════════════════════════════ */
+  .c4 {
+    background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+    align-items: flex-start;
+    padding: 80px 90px;
+    justify-content: flex-start;
+    padding-top: 100px;
+  }
+
+  .c4 .qa-q-bubble { background: #16a34a; }
+  .c4 .qa-divider { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .c4 .qa-a-bubble { background: #0f766e; }
+  .c4 .qa-a-text strong { color: #0f766e; }
+  .c4 .qa-a-text em { color: #16a34a; }
+  .c4 .qa-num { color: #16a34a; }
+
+  .c4 .qa-highlight-box {
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+  }
+
+  .c4-safety-list {
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .c4-safety-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(22, 163, 74, 0.08);
+    border-radius: 14px;
+    padding: 20px 28px;
+  }
+
+  .c4-safety-icon { font-size: 36px; }
+
+  .c4-safety-text {
+    font-size: 30px;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  .c4 .watermark { color: #16a34a; }
+
+  /* ══════════════════════════════
+     카드 5 — Q4: 어떤 사람들이 오나요?
+  ══════════════════════════════ */
+  .c5 {
+    background: linear-gradient(145deg, #1a0533 0%, #2d0f5f 40%, #0a0a2e 100%);
+    padding: 80px 90px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 90px;
+  }
+
+  .c5 .qa-num { color: #a855f7; }
+  .c5 .qa-q-bubble { background: #a855f7; }
+  .c5 .qa-divider { background: linear-gradient(90deg, #a855f7, #ec4899); }
+  .c5 .qa-a-bubble { background: #ec4899; }
+  .c5 .qa-q-text { color: #fff; }
+  .c5 .qa-a-text { color: rgba(255,255,255,0.75); }
+  .c5 .qa-a-text strong { color: #c084fc; }
+  .c5 .qa-a-text em { color: #f9a8d4; }
+
+  .c5-profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 44px;
+    width: 100%;
+  }
+
+  .c5-profile-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .c5-profile-emoji { font-size: 40px; }
+
+  .c5-profile-info .name {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .c5-profile-info .desc {
+    font-size: 22px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .c5 .watermark { color: #a855f7; }
+
+  /* ══════════════════════════════
+     카드 6 — CTA
+  ══════════════════════════════ */
+  .c6 {
+    background: linear-gradient(145deg, #0f0a1e 0%, #1a0533 40%, #2d1052 70%, #0f1a40 100%);
+  }
+
+  .c6-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .c6-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 80px;
+  }
+
+  .c6-logo-badge {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    border-radius: 20px;
+    padding: 20px 44px;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 0.06em;
+    margin-bottom: 52px;
+  }
+
+  .c6-title {
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.25;
+    margin-bottom: 28px;
+  }
+
+  .c6-title span {
+    background: linear-gradient(90deg, #c084fc, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .c6-sub {
+    font-size: 32px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 64px;
+  }
+
+  .c6-features {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .c6-feature-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .c6-feature-item .feat-icon { font-size: 30px; }
+  .c6-feature-item .feat-text {
+    font-size: 26px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .c6-cta-btn {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: white;
+    font-size: 44px;
+    font-weight: 900;
+    padding: 32px 80px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.4);
+    margin-bottom: 32px;
+  }
+
+  .c6-url {
+    font-size: 28px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+  }
+
+  .c6 .watermark { color: #a855f7; }
+</style>
+</head>
+<body>
+
+<!-- ══ 카드 1: 타이틀 ══ -->
+<div class="card-wrapper">
+  <div class="card-label">01 / 06</div>
+  <div class="card c1">
+    <div class="c1-deco-ring"></div>
+    <div class="c1-deco-ring2"></div>
+
+    <div class="c1-badge">💬 파티원 Q&amp;A</div>
+
+    <div class="c1-title">
+      파티원,<br>
+      이게 <span>궁금</span>했어요
+    </div>
+
+    <div class="c1-sub">
+      처음이라 망설여지는 당신을 위한<br>
+      솔직한 답변 모음
+    </div>
+
+    <div class="c1-questions">
+      <div class="c1-q-pill">진짜 무료?</div>
+      <div class="c1-q-pill">혼자 가도 돼?</div>
+      <div class="c1-q-pill">안전해?</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ 카드 2: Q1 무료? ══ -->
+<div class="card-wrapper">
+  <div class="card-label">02 / 06</div>
+  <div class="card c2">
+    <div class="qa-num">QUESTION 01</div>
+
+    <div class="qa-q">
+      <div class="qa-q-bubble">Q</div>
+      <div class="qa-q-text">진짜 무료예요?<br>숨겨진 비용 없나요?</div>
+    </div>
+
+    <div class="qa-divider"></div>
+
+    <div class="qa-a-wrap">
+      <div class="qa-a-bubble">A</div>
+      <div class="qa-a-text">
+        네, <strong>100% 무료</strong>입니다!<br>
+        파티원은 <em>여성 참가비 0원</em> 정책으로<br>
+        운영됩니다. 별도 가입비, 중개료,<br>
+        숨겨진 요금은 <strong>전혀 없어요.</strong>
+      </div>
+    </div>
+
+    <div class="qa-highlight-box">
+      <div class="icon">🎉</div>
+      <div class="text">여성 참가비 완전 무료<br>파티 현장에서도 추가 비용 없음</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ 카드 3: Q2 혼자 가도 돼? ══ -->
+<div class="card-wrapper">
+  <div class="card-label">03 / 06</div>
+  <div class="card c3">
+    <div class="qa-num">QUESTION 02</div>
+
+    <div class="qa-q">
+      <div class="qa-q-bubble">Q</div>
+      <div class="qa-q-text">혼자 가도 괜찮아요?<br>어색하지 않을까요?</div>
+    </div>
+
+    <div class="qa-divider"></div>
+
+    <div class="qa-a-wrap">
+      <div class="qa-a-bubble">A</div>
+      <div class="qa-a-text">
+        <strong>물론이죠!</strong> 오히려 혼자 오는 분들이<br>
+        더 많아요. 파티원은 <em>처음 만나는 사람들</em>과<br>
+        자연스럽게 어울릴 수 있도록<br>
+        <strong>호스트가 분위기를 이끌어</strong> 줍니다.
+      </div>
+    </div>
+
+    <div class="c3-stats">
+      <div class="c3-stat-item">
+        <div class="c3-stat-num">70%+</div>
+        <div class="c3-stat-label">혼자 참가</div>
+      </div>
+      <div class="c3-stat-item">
+        <div class="c3-stat-num">9가지</div>
+        <div class="c3-stat-label">파티 카테고리</div>
+      </div>
+      <div class="c3-stat-item">
+        <div class="c3-stat-num">내향인</div>
+        <div class="c3-stat-label">파티도 있어요</div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ 카드 4: Q3 안전해? ══ -->
+<div class="card-wrapper">
+  <div class="card-label">04 / 06</div>
+  <div class="card c4">
+    <div class="qa-num">QUESTION 03</div>
+
+    <div class="qa-q">
+      <div class="qa-q-bubble">Q</div>
+      <div class="qa-q-text">안전하게 운영되나요?<br>호스트를 믿을 수 있나요?</div>
+    </div>
+
+    <div class="qa-divider"></div>
+
+    <div class="qa-a-wrap">
+      <div class="qa-a-bubble">A</div>
+      <div class="qa-a-text">
+        파티원은 <strong>전국 60곳+ 검증된 호스트</strong>와만<br>
+        파트너십을 맺고 있어요. 모든 호스트는<br>
+        <em>엄격한 심사</em>를 통해 선정됩니다.
+      </div>
+    </div>
+
+    <div class="c4-safety-list">
+      <div class="c4-safety-item">
+        <div class="c4-safety-icon">🔍</div>
+        <div class="c4-safety-text">호스트 사전 심사 및 계약 체결</div>
+      </div>
+      <div class="c4-safety-item">
+        <div class="c4-safety-icon">📍</div>
+        <div class="c4-safety-text">실제 주점·식당 등 공개된 공간에서 진행</div>
+      </div>
+      <div class="c4-safety-item">
+        <div class="c4-safety-icon">🛡️</div>
+        <div class="c4-safety-text">서울·부산 등 전국 주요 지역 운영</div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ 카드 5: Q4 어떤 사람들이 오나요? ══ -->
+<div class="card-wrapper">
+  <div class="card-label">05 / 06</div>
+  <div class="card c5">
+    <div class="qa-num">QUESTION 04</div>
+
+    <div class="qa-q">
+      <div class="qa-q-bubble">Q</div>
+      <div class="qa-q-text">어떤 사람들이 오나요?<br>나이대가 맞을까요?</div>
+    </div>
+
+    <div class="qa-divider"></div>
+
+    <div class="qa-a-wrap">
+      <div class="qa-a-bubble">A</div>
+      <div class="qa-a-text">
+        <strong>20~30대</strong> 위주로 모이며, 각 파티마다<br>
+        <em>참가 가능 출생연도</em>가 명시되어 있어요.<br>
+        비슷한 나이대의 사람들과<br>
+        <strong>특별한 만남</strong>을 만들어 보세요!
+      </div>
+    </div>
+
+    <div class="c5-profile-grid">
+      <div class="c5-profile-card">
+        <div class="c5-profile-emoji">🧑‍💼</div>
+        <div class="c5-profile-info">
+          <div class="name">직장인 A씨 (27)</div>
+          <div class="desc">퇴근 후 새로운 인연</div>
+        </div>
+      </div>
+      <div class="c5-profile-card">
+        <div class="c5-profile-emoji">🎓</div>
+        <div class="c5-profile-info">
+          <div class="name">대학원생 B씨 (25)</div>
+          <div class="desc">처음엔 혼자 참가</div>
+        </div>
+      </div>
+      <div class="c5-profile-card">
+        <div class="c5-profile-emoji">🧑‍🎨</div>
+        <div class="c5-profile-info">
+          <div class="name">프리랜서 C씨 (31)</div>
+          <div class="desc">취미 맞는 사람 찾기</div>
+        </div>
+      </div>
+      <div class="c5-profile-card">
+        <div class="c5-profile-emoji">🌙</div>
+        <div class="c5-profile-info">
+          <div class="name">내향인 D씨 (29)</div>
+          <div class="desc">내향인 파티로 첫 도전</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+<!-- ══ 카드 6: CTA ══ -->
+<div class="card-wrapper">
+  <div class="card-label">06 / 06</div>
+  <div class="card c6">
+    <div class="c6-glow"></div>
+
+    <div class="c6-inner">
+      <div class="c6-logo-badge">🎊 파티원</div>
+
+      <div class="c6-title">
+        이제 망설이지 말고<br>
+        <span>특별한 만남</span>을<br>
+        시작해 보세요
+      </div>
+
+      <div class="c6-sub">
+        여성 참가비 0원 · 전국 60곳+ 검증된 호스트<br>
+        혼자 와도, 처음이어도 괜찮아요
+      </div>
+
+      <div class="c6-features">
+        <div class="c6-feature-item">
+          <span class="feat-icon">✅</span>
+          <span class="feat-text">무료 참가</span>
+        </div>
+        <div class="c6-feature-item">
+          <span class="feat-icon">🤝</span>
+          <span class="feat-text">검증된 호스트</span>
+        </div>
+        <div class="c6-feature-item">
+          <span class="feat-icon">🎉</span>
+          <span class="feat-text">9가지 파티</span>
+        </div>
+      </div>
+
+      <div class="c6-cta-btn">party.it.kr</div>
+      <div class="c6-url">지금 바로 무료로 참가 신청하기</div>
+    </div>
+
+    <div class="watermark">party.it.kr</div>
+  </div>
+</div>
+
+</body>
+</html>
